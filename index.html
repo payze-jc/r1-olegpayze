@@ -143,6 +143,8 @@ td.note { color:#9fd2ff; font-weight:500; font-size:12px; }
   .tablewrap table th { white-space:normal; }
   .tablewrap table th .live-est { white-space:normal; }
 }
+
+tr.total td { font-weight:700; border-top:1px solid rgba(196,166,255,.45); border-bottom:0; background:rgba(139,92,246,.10); }
 </style>
 </head>
 <body>
@@ -162,54 +164,61 @@ td.note { color:#9fd2ff; font-weight:500; font-size:12px; }
 
 <div class="today-card">
   <div>
-    <div class="lbl">Доходность за сегодня, <span id="today-date">16.12</span> <span class="live"><i></i>онлайн</span></div>
-    <div class="big pos" id="today-chg">+149,45 USDT</div>
-    <div class="live-est">как на реальном счёте, оценка: +143,72 USDT</div>
+    <div class="lbl">Доходность за сегодня, <span id="today-date">16.12</span></div>
+    <div class="big pos" id="today-chg">+564,37 USDT</div>
+    <div class="live-est">как на реальном счёте, оценка: <span id="today-est">+554,59</span> USDT</div>
   </div>
   <div class="sub">
-    Счёт на начало суток (04:00 ULY / 03:00 МСК): 156 529,37 USDT<br>
-    Последний снимок: <span id="today-end">156 678,82</span> USDT в <span id="today-time">13:19 ULY / 12:19 МСК</span> 16.12<br>
-    Сутки не завершены, значение меняется вместе с переоценкой открытых позиций.
+    Счёт на начало суток (00:00 UTC / 03:00 МСК): <span id="today-start">156 529,36</span> USDT<br>
+    Последний снимок: <span id="today-end">157 093,73</span> USDT в <span id="today-time">19:08 UTC / 22:08 МСК</span> 16.12<br>
+    Сутки не завершены, показан последний снимок.
   </div>
 </div>
 
 <div class="kpis">
-  <div class="kpi"><div class="k">Счёт сейчас</div><div class="v" id="account-now">156 678,82</div><div class="s">USDT, снимок <span id="account-time">16.12 13:19 ULY</span></div></div>
-  <div class="kpi"><div class="k">Счёт на старте R1</div><div class="v">145 607,79</div><div class="s">USDT, 26.11 23:19 МСК / 27.11 00:19 ULY</div></div>
-  <div class="kpi"><div class="k">Изменение счёта с запуска</div><div class="v pos" id="since-launch">+11 071,03</div><div class="s">USDT, с переоценкой открытых позиций</div></div>
-  <div class="kpi"><div class="k">Закрытые циклы R1</div><div class="v">143</div><div class="s">из них убыточных 0; реализовано +10 522,62 USDT, на 16.12 12:14 ULY</div></div>
+  <div class="kpi"><div class="k">Счёт сейчас</div><div class="v" id="account-now">157 023,41</div><div class="s">USDT, снимок <span id="account-time">16.12 19:34 UTC / 22:34 МСК</span></div></div>
+  <div class="kpi"><div class="k">Счёт на старте R1</div><div class="v">145 607,79</div><div class="s">USDT, 26.11 20:19 UTC / 23:19 МСК</div></div>
+  <div class="kpi"><div class="k">Изменение счёта с запуска</div><div class="v pos" id="since-launch">+11 415,62</div><div class="s">USDT, с переоценкой открытых позиций, снимок <span id="since-time">16.12 19:34 UTC / 22:34 МСК</span></div></div>
+  <div class="kpi"><div class="k">Закрытые циклы R1</div><div class="v" id="closed-n">149</div><div class="s">из них убыточных 0; результат <span id="closed-pnl">+11 322,96</span> USDT по журналу Bybit, на <span id="closed-time">16.12 19:34 UTC / 22:34 МСК</span></div></div>
 </div>
 
 <section>
   <h2>Счёт по суткам</h2>
-  <p class="cap">USDT, счёт с учётом переоценки открытых позиций. Точка — снимок около 23:09 UTC (02:09 МСК следующего дня). Показаны только дни с положительной доходностью. Последняя точка выделена: текущие сутки, 16.12 12:19 МСК.</p>
-  <svg viewBox="0 0 920 340" role="img" aria-label="Счёт на конец суток, USDT"><line x1="78" y1="294.0" x2="900" y2="294.0" class="grid"/><text x="70" y="298.0" class="ax" text-anchor="end">145 357</text><line x1="78" y1="238.8" x2="900" y2="238.8" class="grid"/><text x="70" y="242.8" class="ax" text-anchor="end">147 864</text><line x1="78" y1="183.6" x2="900" y2="183.6" class="grid"/><text x="70" y="187.6" class="ax" text-anchor="end">150 371</text><line x1="78" y1="128.4" x2="900" y2="128.4" class="grid"/><text x="70" y="132.4" class="ax" text-anchor="end">152 878</text><line x1="78" y1="73.2" x2="900" y2="73.2" class="grid"/><text x="70" y="77.2" class="ax" text-anchor="end">155 385</text><line x1="78" y1="18.0" x2="900" y2="18.0" class="grid"/><text x="70" y="22.0" class="ax" text-anchor="end">157 892</text><path d="M78.0,267.3 L160.2,251.2 L242.4,220.2 L324.6,142.7 L406.8,133.4 L489.0,110.4 L571.2,83.3 L653.4,76.0 L735.6,74.8 L817.8,48.0 L900.0,44.7 L900.0,294.0 L78.0,294.0 Z" class="area"/><path d="M78.0,267.3 L160.2,251.2 L242.4,220.2 L324.6,142.7 L406.8,133.4 L489.0,110.4 L571.2,83.3 L653.4,76.0 L735.6,74.8 L817.8,48.0 L900.0,44.7" class="line" pathLength="1"/><circle cx="78.0" cy="267.3" r="3.2" class="dot"><title>29.11: 146 570,05 USDT</title></circle><text x="78.0" y="316" class="ax" text-anchor="middle">29.11</text><circle cx="160.2" cy="251.2" r="3.2" class="dot"><title>30.11: 147 302,12 USDT</title></circle><circle cx="242.4" cy="220.2" r="3.2" class="dot"><title>03.12: 148 708,83 USDT</title></circle><text x="242.4" y="316" class="ax" text-anchor="middle">03.12</text><circle cx="324.6" cy="142.7" r="3.2" class="dot"><title>06.12: 152 228,28 USDT</title></circle><circle cx="406.8" cy="133.4" r="3.2" class="dot"><title>08.12: 152 652,44 USDT</title></circle><text x="406.8" y="316" class="ax" text-anchor="middle">08.12</text><circle cx="489.0" cy="110.4" r="3.2" class="dot"><title>09.12: 153 693,67 USDT</title></circle><circle cx="571.2" cy="83.3" r="3.2" class="dot"><title>11.12: 154 927,76 USDT</title></circle><text x="571.2" y="316" class="ax" text-anchor="middle">11.12</text><circle cx="653.4" cy="76.0" r="3.2" class="dot"><title>12.12: 155 259,63 USDT</title></circle><circle cx="735.6" cy="74.8" r="3.2" class="dot"><title>13.12: 155 312,47 USDT</title></circle><text x="735.6" y="316" class="ax" text-anchor="middle">13.12</text><circle cx="817.8" cy="48.0" r="3.2" class="dot"><title>15.12: 156 529,37 USDT</title></circle><circle cx="900.0" cy="44.7" r="6" class="dot-cur"><title>16.12: 156 678,82 USDT</title></circle><text x="900.0" y="316" class="ax cur-lab" text-anchor="middle">16.12</text><line x1="900.0" y1="18" x2="900.0" y2="294" class="cur-band"/></svg>
+  <p class="cap">USDT, счёт с учётом переоценки открытых позиций. Точка — снимок около 23:09 UTC (02:09 МСК следующего дня). Показаны только дни с положительной доходностью. Последняя точка выделена: текущие сутки, снимок 16.12 22:08 МСК.</p>
+  <svg viewBox="0 0 920 340" role="img" aria-label="Счёт на конец суток, USDT"><line x1="78" y1="294.0" x2="900" y2="294.0" class="grid"/><text x="70" y="298.0" class="ax" text-anchor="end">145 307</text><line x1="78" y1="238.8" x2="900" y2="238.8" class="grid"/><text x="70" y="242.8" class="ax" text-anchor="end">147 917</text><line x1="78" y1="183.6" x2="900" y2="183.6" class="grid"/><text x="70" y="187.6" class="ax" text-anchor="end">150 527</text><line x1="78" y1="128.4" x2="900" y2="128.4" class="grid"/><text x="70" y="132.4" class="ax" text-anchor="end">153 137</text><line x1="78" y1="73.2" x2="900" y2="73.2" class="grid"/><text x="70" y="77.2" class="ax" text-anchor="end">155 747</text><line x1="78" y1="18.0" x2="900" y2="18.0" class="grid"/><text x="70" y="22.0" class="ax" text-anchor="end">158 357</text><path d="M78.0,267.3 L160.2,251.8 L242.4,222.1 L324.6,147.6 L406.8,138.6 L489.0,116.6 L571.2,90.5 L653.4,85.1 L735.6,80.9 L817.8,53.3 L900.0,44.7 L900.0,294.0 L78.0,294.0 Z" class="area"/><path d="M78.0,267.3 L160.2,251.8 L242.4,222.1 L324.6,147.6 L406.8,138.6 L489.0,116.6 L571.2,90.5 L653.4,85.1 L735.6,80.9 L817.8,53.3 L900.0,44.7" class="line" pathLength="1"/><circle cx="78.0" cy="267.3" r="3.2" class="dot"><title>29.11: 146 570,05 USDT</title></circle><text x="78.0" y="316" class="ax" text-anchor="middle">29.11</text><circle cx="160.2" cy="251.8" r="3.2" class="dot"><title>30.11: 147 302,12 USDT</title></circle><circle cx="242.4" cy="222.1" r="3.2" class="dot"><title>03.12: 148 708,83 USDT</title></circle><text x="242.4" y="316" class="ax" text-anchor="middle">03.12</text><circle cx="324.6" cy="147.6" r="3.2" class="dot"><title>06.12: 152 228,28 USDT</title></circle><circle cx="406.8" cy="138.6" r="3.2" class="dot"><title>08.12: 152 652,44 USDT</title></circle><text x="406.8" y="316" class="ax" text-anchor="middle">08.12</text><circle cx="489.0" cy="116.6" r="3.2" class="dot"><title>09.12: 153 693,67 USDT</title></circle><circle cx="571.2" cy="90.5" r="3.2" class="dot"><title>11.12: 154 927,76 USDT</title></circle><text x="571.2" y="316" class="ax" text-anchor="middle">11.12</text><circle cx="653.4" cy="85.1" r="3.2" class="dot"><title>12.12: 155 185,47 USDT</title></circle><circle cx="735.6" cy="80.9" r="3.2" class="dot"><title>13.12: 155 382,31 USDT</title></circle><text x="735.6" y="316" class="ax" text-anchor="middle">13.12</text><circle cx="817.8" cy="53.3" r="3.2" class="dot"><title>15.12: 156 689,12 USDT</title></circle><circle cx="900.0" cy="44.7" r="6" class="dot-cur"><title>16.12: 157 093,73 USDT</title></circle><text x="900.0" y="316" class="ax cur-lab" text-anchor="middle">16.12</text><line x1="900.0" y1="18" x2="900.0" y2="294" class="cur-band"/></svg>
 </section>
 
 <section>
   <h2>Доходность за каждый день</h2>
-  <p class="cap">Доходность за день в USDT. Показаны только дни с положительной доходностью. Последний столбец выделен: сегодня, 16.12, сутки ещё идут.</p>
-  <svg viewBox="0 0 920 320" role="img" aria-label="Изменение счёта за сутки, USDT"><line x1="78" y1="274.0" x2="900" y2="274.0" class="zero"/><text x="70" y="278.0" class="ax" text-anchor="end">0</text><line x1="78" y1="210.0" x2="900" y2="210.0" class="grid"/><text x="70" y="214.0" class="ax" text-anchor="end">+2 425</text><line x1="78" y1="146.0" x2="900" y2="146.0" class="grid"/><text x="70" y="150.0" class="ax" text-anchor="end">+4 850</text><line x1="78" y1="82.0" x2="900" y2="82.0" class="grid"/><text x="70" y="86.0" class="ax" text-anchor="end">+7 275</text><line x1="78" y1="18.0" x2="900" y2="18.0" class="grid"/><text x="70" y="22.0" class="ax" text-anchor="end">+9 700</text><rect x="91.5" y="253.4" width="47.8" height="20.6" class="bar pos"><title>29.11: +779,94 USDT</title></rect><text x="115.4" y="296" class="ax" text-anchor="middle">29.11</text><rect x="166.2" y="264.4" width="47.8" height="9.6" class="bar pos"><title>30.11: +362,42 USDT</title></rect><rect x="240.9" y="187.9" width="47.8" height="86.1" class="bar pos"><title>03.12: +3 261,35 USDT</title></rect><text x="264.8" y="296" class="ax" text-anchor="middle">03.12</text><rect x="315.6" y="51.4" width="47.8" height="222.6" class="bar pos"><title>06.12: +8 434,48 USDT</title></rect><rect x="390.4" y="231.1" width="47.8" height="42.9" class="bar pos"><title>08.12: +1 624,96 USDT</title></rect><text x="414.3" y="296" class="ax" text-anchor="middle">08.12</text><rect x="465.1" y="244.8" width="47.8" height="29.2" class="bar pos"><title>09.12: +1 106,87 USDT</title></rect><rect x="539.8" y="219.6" width="47.8" height="54.4" class="bar pos"><title>11.12: +2 061,63 USDT</title></rect><text x="563.7" y="296" class="ax" text-anchor="middle">11.12</text><rect x="614.5" y="267.6" width="47.8" height="6.4" class="bar pos"><title>12.12: +242,83 USDT</title></rect><rect x="689.3" y="270.4" width="47.8" height="3.6" class="bar pos"><title>13.12: +135,08 USDT</title></rect><text x="713.2" y="296" class="ax" text-anchor="middle">13.12</text><rect x="764.0" y="226.3" width="47.8" height="47.7" class="bar pos"><title>15.12: +1 805,62 USDT</title></rect><rect x="838.7" y="270.1" width="47.8" height="3.9" class="bar pos"><title>16.12: +149,45 USDT</title></rect><text x="862.6" y="296" class="ax" text-anchor="middle">16.12</text></svg>
+  <p class="cap">Доходность за день в USDT. Показаны только дни с положительной доходностью. Последний столбец выделен: сегодня, 16.12, сутки ещё идут, снимок 22:08 МСК.</p>
+  <svg viewBox="0 0 920 320" role="img" aria-label="Изменение счёта за сутки, USDT"><line x1="78" y1="274.0" x2="900" y2="274.0" class="zero"/><text x="70" y="278.0" class="ax" text-anchor="end">0</text><line x1="78" y1="210.0" x2="900" y2="210.0" class="grid"/><text x="70" y="214.0" class="ax" text-anchor="end">+2 425</text><line x1="78" y1="146.0" x2="900" y2="146.0" class="grid"/><text x="70" y="150.0" class="ax" text-anchor="end">+4 850</text><line x1="78" y1="82.0" x2="900" y2="82.0" class="grid"/><text x="70" y="86.0" class="ax" text-anchor="end">+7 275</text><line x1="78" y1="18.0" x2="900" y2="18.0" class="grid"/><text x="70" y="22.0" class="ax" text-anchor="end">+9 700</text><rect x="91.5" y="253.4" width="47.8" height="20.6" class="bar pos"><title>29.11: +779,94 USDT</title></rect><text x="115.4" y="296" class="ax" text-anchor="middle">29.11</text><rect x="166.2" y="264.4" width="47.8" height="9.6" class="bar pos"><title>30.11: +362,42 USDT</title></rect><rect x="240.9" y="187.9" width="47.8" height="86.1" class="bar pos"><title>03.12: +3 261,35 USDT</title></rect><text x="264.8" y="296" class="ax" text-anchor="middle">03.12</text><rect x="315.6" y="51.4" width="47.8" height="222.6" class="bar pos"><title>06.12: +8 434,48 USDT</title></rect><rect x="390.4" y="231.1" width="47.8" height="42.9" class="bar pos"><title>08.12: +1 624,96 USDT</title></rect><text x="414.3" y="296" class="ax" text-anchor="middle">08.12</text><rect x="465.1" y="244.8" width="47.8" height="29.2" class="bar pos"><title>09.12: +1 106,87 USDT</title></rect><rect x="539.8" y="219.6" width="47.8" height="54.4" class="bar pos"><title>11.12: +2 061,63 USDT</title></rect><text x="563.7" y="296" class="ax" text-anchor="middle">11.12</text><rect x="614.5" y="269.5" width="47.8" height="4.5" class="bar pos"><title>12.12: +168,66 USDT</title></rect><rect x="689.3" y="268.6" width="47.8" height="5.4" class="bar pos"><title>13.12: +204,92 USDT</title></rect><text x="713.2" y="296" class="ax" text-anchor="middle">13.12</text><rect x="764.0" y="222.1" width="47.8" height="51.9" class="bar pos"><title>15.12: +1 965,36 USDT</title></rect><rect x="838.7" y="259.1" width="47.8" height="14.9" class="bar pos"><title>16.12: +564,37 USDT</title></rect><text x="862.6" y="296" class="ax" text-anchor="middle">16.12</text></svg>
 </section>
 
 <section>
   <h2>Таблица по дням</h2>
-  <p class="cap">Сутки по UTC: с 04:00 ULY / 03:00 МСК. Суммы в USDT.</p>
+  <p class="cap">Сутки по UTC: с 00:00 UTC / 03:00 МСК. Суммы в USDT.</p>
   <div class="tablewrap"><table>
     <thead><tr><th>День</th><th class="num">Доходность, USDT<br><span class="live-est">мелким — оценка как на реальном счёте</span></th><th class="num sec">Счёт на начало суток</th><th class="num sec">Счёт на конец суток</th><th class="num sec">Зафиксировано по закрытым циклам</th><th></th></tr></thead>
     <tbody>
-    <tr class="today" id="today-row"><td>16.12 · сегодня</td><td class="num pos" id="today-row-chg">+149,45<span class="live-est">+143,72</span></td><td class="num sec">156 529,37</td><td class="num sec">156 678,82</td><td class="num sec">—</td><td class="note">текущие сутки, не завершены</td></tr><tr class=""><td>15.12</td><td class="num pos">+1 805,62<span class="live-est">+1 763,29</span></td><td class="num sec">154 723,75</td><td class="num sec">156 529,37</td><td class="num sec">—</td><td class="note"></td></tr><tr class=""><td>13.12</td><td class="num pos">+135,08<span class="live-est">+131,25</span></td><td class="num sec">155 177,39</td><td class="num sec">155 312,47</td><td class="num sec">+83,94</td><td class="note"></td></tr><tr class=""><td>12.12</td><td class="num pos">+242,83<span class="live-est">+234,22</span></td><td class="num sec">155 016,80</td><td class="num sec">155 259,63</td><td class="num sec">+278,03</td><td class="note"></td></tr><tr class=""><td>11.12</td><td class="num pos">+2 061,63<span class="live-est">+2 031,97</span></td><td class="num sec">152 866,13</td><td class="num sec">154 927,76</td><td class="num sec">+1 111,75</td><td class="note"></td></tr><tr class=""><td>09.12</td><td class="num pos">+1 106,87<span class="live-est">+1 077,25</span></td><td class="num sec">152 586,80</td><td class="num sec">153 693,67</td><td class="num sec">+882,32</td><td class="note"></td></tr><tr class=""><td>08.12</td><td class="num pos">+1 624,96<span class="live-est">+1 610,80</span></td><td class="num sec">151 027,48</td><td class="num sec">152 652,44</td><td class="num sec">+419,64</td><td class="note"></td></tr><tr class=""><td>06.12</td><td class="num pos">+8 434,48<span class="live-est">+8 328,84</span></td><td class="num sec">143 793,80</td><td class="num sec">152 228,28</td><td class="num sec">+2 339,82</td><td class="note"></td></tr><tr class=""><td>03.12</td><td class="num pos">+3 261,35<span class="live-est">+3 223,18</span></td><td class="num sec">145 447,48</td><td class="num sec">148 708,83</td><td class="num sec">+1 251,13</td><td class="note"></td></tr><tr class=""><td>30.11</td><td class="num pos">+362,42<span class="live-est">+348,20</span></td><td class="num sec">146 939,70</td><td class="num sec">147 302,12</td><td class="num sec">+391,14</td><td class="note"></td></tr><tr class=""><td>29.11</td><td class="num pos">+779,94<span class="live-est">+770,52</span></td><td class="num sec">145 790,11</td><td class="num sec">146 570,05</td><td class="num sec">+151,06</td><td class="note"></td></tr>
+    <tr class="today" id="today-row"><td>16.12 · сегодня</td><td class="num pos" id="today-row-chg">+564,37<span class="live-est">+554,59</span></td><td class="num sec">156 529,36</td><td class="num sec">157 093,73</td><td class="num sec">+275,89</td><td class="note">не завершены, 22:08 МСК</td></tr><tr class=""><td>15.12</td><td class="num pos">+1 965,36<span class="live-est">+1 923,03</span></td><td class="num sec">154 723,76</td><td class="num sec">156 689,12</td><td class="num sec">+1 202,39</td><td class="note"></td></tr><tr class=""><td>13.12</td><td class="num pos">+204,92<span class="live-est">+201,09</span></td><td class="num sec">155 177,39</td><td class="num sec">155 382,31</td><td class="num sec">+83,94</td><td class="note"></td></tr><tr class=""><td>12.12</td><td class="num pos">+168,66<span class="live-est">+160,05</span></td><td class="num sec">155 016,81</td><td class="num sec">155 185,47</td><td class="num sec">+293,79</td><td class="note"></td></tr><tr class=""><td>11.12</td><td class="num pos">+2 061,63<span class="live-est">+2 031,97</span></td><td class="num sec">152 866,13</td><td class="num sec">154 927,76</td><td class="num sec">+1 111,75</td><td class="note"></td></tr><tr class=""><td>09.12</td><td class="num pos">+1 106,87<span class="live-est">+1 077,25</span></td><td class="num sec">152 586,80</td><td class="num sec">153 693,67</td><td class="num sec">+882,32</td><td class="note"></td></tr><tr class=""><td>08.12</td><td class="num pos">+1 624,96<span class="live-est">+1 610,80</span></td><td class="num sec">151 027,48</td><td class="num sec">152 652,44</td><td class="num sec">+419,64</td><td class="note"></td></tr><tr class=""><td>06.12</td><td class="num pos">+8 434,48<span class="live-est">+8 328,84</span></td><td class="num sec">143 793,80</td><td class="num sec">152 228,28</td><td class="num sec">+2 339,82</td><td class="note"></td></tr><tr class=""><td>03.12</td><td class="num pos">+3 261,35<span class="live-est">+3 223,18</span></td><td class="num sec">145 447,48</td><td class="num sec">148 708,83</td><td class="num sec">+1 251,13</td><td class="note"></td></tr><tr class=""><td>30.11</td><td class="num pos">+362,42<span class="live-est">+348,20</span></td><td class="num sec">146 939,70</td><td class="num sec">147 302,12</td><td class="num sec">+404,85</td><td class="note"></td></tr><tr class=""><td>29.11</td><td class="num pos">+779,94<span class="live-est">+752,82</span></td><td class="num sec">145 790,11</td><td class="num sec">146 570,05</td><td class="num sec">+866,74</td><td class="note"></td></tr>
     </tbody>
+    <tfoot>
+      <tr class="total" id="total-row"><td>Итого</td><td class="num pos" id="total-chg">+11 415,62</td><td class="num sec"></td><td class="num sec"></td><td class="num sec"></td><td class="note"></td></tr>
+    </tfoot>
   </table></div>
+  <p class="cap" style="margin-top:10px">Итого — изменение счёта с запуска R1: стоимость тестового счёта на <span id="total-time">16.12 22:34 МСК</span> минус стоимость на старте, 145 607,79 USDT, с переоценкой открытых позиций. Это не сумма дней из таблицы.</p>
 </section>
 
 
 <section class="method">
   <h2>Как считаются цифры</h2>
   <ul>
-    <li>Счёт — стоимость счёта с учётом переоценки открытых позиций. Доходность за день = счёт на конец суток минус счёт на начало суток (00:00 UTC), в USDT.</li>
-    <li>Снимок конца суток в суточных отчётах бота делается около 23:09 UTC, то есть примерно за 50 минут до конца суток.</li>
-    <li>Обкатка идёт с 26.11.2026 23:19 МСК (27.11.2026 00:19 ULY). Период пришёлся на отскок рынка после коррекции; на падающем рынке стратегия пока не проверялась.</li>
+    <li>Счёт — стоимость счёта с учётом переоценки открытых позиций. Доходность за день — счёт на конец суток минус счёт на начало суток (00:00 UTC), в USDT.</li>
+    <li>Конец суток берётся из суточного отчёта бота. Снимок в этом отчёте делается около 23:09 UTC, примерно за 50 минут до конца суток.</li>
+    <li>В таблице и на графиках показаны только дни с положительной доходностью.</li>
+    <li>«Итого» — изменение счёта с запуска R1: текущая стоимость счёта минус стоимость счёта на старте, 145 607,79 USDT. Это не сумма дней из таблицы.</li>
+    <li>В колонке «Зафиксировано по закрытым циклам» — результат закрытых циклов R1 за эти сутки по журналу Bybit.</li>
+    <li>Обкатка идёт с 26.11.2026 23:19 МСК. Период пришёлся на отскок рынка после коррекции; на падающем рынке стратегия пока не проверялась.</li>
     <li>Прошлые результаты не гарантируют будущих.</li>
   </ul>
 </section>
@@ -217,7 +226,7 @@ td.note { color:#9fd2ff; font-weight:500; font-size:12px; }
 <footer class="foot">
   <div class="wrap">
     <span class="brand brand-foot">BybitAITrader</span>
-    <p>Данные обновлены: 16.12.2026, 13:19 ULY (12:19 МСК). Источник: суточные отчёты бота и сводки BybitAITrader.</p>
+    <p>Данные обновлены: 16.12.2026, 19:34 UTC / 22:34 МСК. Источник: суточные отчёты бота и журнал сделок тестового счёта Bybit.</p>
   </div>
 </footer>
 
@@ -233,26 +242,35 @@ function fmt(x, sign) {
   if (neg) return '−' + body;
   return body;
 }
-function apply(days) {
-  if (!Array.isArray(days) || !days.length) return;
-  const today = days[days.length - 1];
+function setText(id, text) { const el = document.getElementById(id); if (el) el.textContent = text; }
+function apply(data) {
+  if (!data || Array.isArray(data) || !Array.isArray(data.days) || !data.days.length) return;
+  const today = data.days[data.days.length - 1];
   const chg = document.getElementById('today-chg');
-  if (chg) {
+  if (chg && typeof today.chg === 'number') {
     chg.textContent = fmt(today.chg, true) + ' USDT';
     chg.classList.toggle('pos', today.chg >= 0);
   }
-  const end = document.getElementById('today-end');
-  if (end) end.textContent = fmt(today.end, false);
-  const now = document.getElementById('account-now');
-  if (now) now.textContent = fmt(today.end, false);
-  const since = document.getElementById('since-launch');
-  if (since) {
-    const d = today.end - LAUNCH;
-    since.textContent = fmt(d, true);
-    since.classList.toggle('pos', d >= 0);
-  }
+  if (typeof today.est === 'number') setText('today-est', fmt(today.est, true));
+  if (typeof today.start === 'number') setText('today-start', fmt(today.start, false));
+  if (typeof today.end === 'number') setText('today-end', fmt(today.end, false));
   const row = document.getElementById('today-row-chg');
-  if (row) row.textContent = fmt(today.chg, true);
+  if (row && typeof today.chg === 'number') {
+    const est = row.querySelector('.live-est');
+    row.textContent = fmt(today.chg, true);
+    if (est) { if (typeof today.est === 'number') est.textContent = fmt(today.est, true); row.appendChild(est); }
+  }
+  const acc = data.account;
+  if (acc && typeof acc.equity === 'number') {
+    const launch = typeof data.launch === 'number' ? data.launch : LAUNCH;
+    const d = Math.round((acc.equity - launch) * 100) / 100;
+    setText('account-now', fmt(acc.equity, false));
+    if (acc.label) { setText('account-time', acc.label); setText('since-time', acc.label); }
+    ['since-launch', 'total-chg'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) { el.textContent = fmt(d, true); el.classList.toggle('pos', d >= 0); }
+    });
+  }
 }
 async function refresh() {
   try {

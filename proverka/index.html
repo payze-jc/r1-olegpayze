@@ -151,6 +151,24 @@ td.note { color:#9fd2ff; font-weight:500; font-size:12px; }
   .fee-table td .live-est { display:inline; margin:0; font-size:14px; }
   .tablewrap { overflow:visible; }
 }
+
+tr.total td { font-weight:700; }
+@media (min-width:1010px) {
+  .fee-table tfoot td { border-top:1px solid rgba(196,166,255,.45); border-bottom:0; background:rgba(139,92,246,.10); }
+}
+@media (max-width:1009px) {
+  .fee-table tfoot, .fee-table tfoot tr, .fee-table tfoot td { display:block; width:100%; }
+  .fee-table tfoot tr { margin:0 0 10px; padding:8px 10px 6px; border:1px solid rgba(196,166,255,.45); border-radius:12px; background:rgba(139,92,246,.10); }
+  .fee-table tfoot td { display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding:5px 0; border-bottom:1px solid var(--line); white-space:normal; text-align:right; font-size:14px; }
+  .fee-table tfoot td:last-child { border-bottom:0; display:flex; }
+  .fee-table tfoot td::before { content:attr(data-label); color:var(--muted); font-weight:600; font-size:12px; text-align:left; line-height:1.35; }
+  .fee-table tfoot td:first-child { font-weight:700; font-size:16px; padding-top:2px; }
+}
+
+@media (max-width:1009px) {
+  .fee-table tfoot td:first-child::before { content: none; }
+  .fee-table tfoot td:first-child { justify-content: flex-start; text-align: left; }
+}
 </style>
 </head>
 <body>
@@ -173,71 +191,34 @@ td.note { color:#9fd2ff; font-weight:500; font-size:12px; }
     <div class="tablewrap"><table class="fee-table">
     <thead><tr><th>День</th><th class="num">Закрытых циклов</th><th class="num">Комиссии тестового счёта</th><th class="num">Комиссии по ставкам реального счёта</th><th class="num">Разница комиссий</th><th class="num">На сайте</th><th class="num">Оценка</th></tr></thead>
     <tbody>
-      <tr><td data-label="День">29.11</td><td data-label="Закрытых циклов" class="num">16</td><td data-label="Комиссии тестового счёта" class="num">14,59</td><td data-label="Комиссии по ставкам реального счёта" class="num">24,01</td><td data-label="Разница комиссий" class="num">9,42</td><td data-label="На сайте" class="num pos">+779,94</td><td data-label="Оценка" class="num"><span class="live-est">+770,52</span></td></tr>
+      <tr><td data-label="День">29.11</td><td data-label="Закрытых циклов" class="num">20</td><td data-label="Комиссии тестового счёта" class="num">42,36</td><td data-label="Комиссии по ставкам реального счёта" class="num">69,48</td><td data-label="Разница комиссий" class="num">27,12</td><td data-label="На сайте" class="num pos">+779,94</td><td data-label="Оценка" class="num"><span class="live-est">+752,82</span></td></tr>
       <tr><td data-label="День">30.11</td><td data-label="Закрытых циклов" class="num">17</td><td data-label="Комиссии тестового счёта" class="num">22,15</td><td data-label="Комиссии по ставкам реального счёта" class="num">36,37</td><td data-label="Разница комиссий" class="num">14,22</td><td data-label="На сайте" class="num pos">+362,42</td><td data-label="Оценка" class="num"><span class="live-est">+348,20</span></td></tr>
       <tr><td data-label="День">03.12</td><td data-label="Закрытых циклов" class="num">3</td><td data-label="Комиссии тестового счёта" class="num">59,72</td><td data-label="Комиссии по ставкам реального счёта" class="num">97,89</td><td data-label="Разница комиссий" class="num">38,17</td><td data-label="На сайте" class="num pos">+3 261,35</td><td data-label="Оценка" class="num"><span class="live-est">+3 223,18</span></td></tr>
       <tr><td data-label="День">06.12</td><td data-label="Закрытых циклов" class="num">14</td><td data-label="Комиссии тестового счёта" class="num">163,38</td><td data-label="Комиссии по ставкам реального счёта" class="num">269,02</td><td data-label="Разница комиссий" class="num">105,64</td><td data-label="На сайте" class="num pos">+8 434,48</td><td data-label="Оценка" class="num"><span class="live-est">+8 328,84</span></td></tr>
       <tr><td data-label="День">08.12</td><td data-label="Закрытых циклов" class="num">2</td><td data-label="Комиссии тестового счёта" class="num">22,09</td><td data-label="Комиссии по ставкам реального счёта" class="num">36,25</td><td data-label="Разница комиссий" class="num">14,16</td><td data-label="На сайте" class="num pos">+1 624,96</td><td data-label="Оценка" class="num"><span class="live-est">+1 610,80</span></td></tr>
       <tr><td data-label="День">09.12</td><td data-label="Закрытых циклов" class="num">18</td><td data-label="Комиссии тестового счёта" class="num">46,16</td><td data-label="Комиссии по ставкам реального счёта" class="num">75,78</td><td data-label="Разница комиссий" class="num">29,62</td><td data-label="На сайте" class="num pos">+1 106,87</td><td data-label="Оценка" class="num"><span class="live-est">+1 077,25</span></td></tr>
       <tr><td data-label="День">11.12</td><td data-label="Закрытых циклов" class="num">2</td><td data-label="Комиссии тестового счёта" class="num">46,58</td><td data-label="Комиссии по ставкам реального счёта" class="num">76,24</td><td data-label="Разница комиссий" class="num">29,66</td><td data-label="На сайте" class="num pos">+2 061,63</td><td data-label="Оценка" class="num"><span class="live-est">+2 031,97</span></td></tr>
-      <tr><td data-label="День">12.12</td><td data-label="Закрытых циклов" class="num">3</td><td data-label="Комиссии тестового счёта" class="num">13,48</td><td data-label="Комиссии по ставкам реального счёта" class="num">22,09</td><td data-label="Разница комиссий" class="num">8,61</td><td data-label="На сайте" class="num pos">+242,83</td><td data-label="Оценка" class="num"><span class="live-est">+234,22</span></td></tr>
-      <tr><td data-label="День">13.12</td><td data-label="Закрытых циклов" class="num">5</td><td data-label="Комиссии тестового счёта" class="num">5,91</td><td data-label="Комиссии по ставкам реального счёта" class="num">9,74</td><td data-label="Разница комиссий" class="num">3,83</td><td data-label="На сайте" class="num pos">+135,08</td><td data-label="Оценка" class="num"><span class="live-est">+131,25</span></td></tr>
-      <tr><td data-label="День">15.12</td><td data-label="Закрытых циклов" class="num">11</td><td data-label="Комиссии тестового счёта" class="num">52,66</td><td data-label="Комиссии по ставкам реального счёта" class="num">94,99</td><td data-label="Разница комиссий" class="num">42,33</td><td data-label="На сайте" class="num pos">+1 805,62</td><td data-label="Оценка" class="num"><span class="live-est">+1 763,29</span></td></tr>
-      <tr><td data-label="День">16.12</td><td data-label="Закрытых циклов" class="num">2</td><td data-label="Комиссии тестового счёта" class="num">7,12</td><td data-label="Комиссии по ставкам реального счёта" class="num">12,85</td><td data-label="Разница комиссий" class="num">5,73</td><td data-label="На сайте" class="num pos">+149,45</td><td data-label="Оценка" class="num"><span class="live-est">+143,72</span></td></tr>
+      <tr><td data-label="День">12.12</td><td data-label="Закрытых циклов" class="num">3</td><td data-label="Комиссии тестового счёта" class="num">13,48</td><td data-label="Комиссии по ставкам реального счёта" class="num">22,09</td><td data-label="Разница комиссий" class="num">8,61</td><td data-label="На сайте" class="num pos">+168,66</td><td data-label="Оценка" class="num"><span class="live-est">+160,05</span></td></tr>
+      <tr><td data-label="День">13.12</td><td data-label="Закрытых циклов" class="num">5</td><td data-label="Комиссии тестового счёта" class="num">5,91</td><td data-label="Комиссии по ставкам реального счёта" class="num">9,74</td><td data-label="Разница комиссий" class="num">3,83</td><td data-label="На сайте" class="num pos">+204,92</td><td data-label="Оценка" class="num"><span class="live-est">+201,09</span></td></tr>
+      <tr><td data-label="День">15.12</td><td data-label="Закрытых циклов" class="num">11</td><td data-label="Комиссии тестового счёта" class="num">52,66</td><td data-label="Комиссии по ставкам реального счёта" class="num">94,99</td><td data-label="Разница комиссий" class="num">42,33</td><td data-label="На сайте" class="num pos">+1 965,36</td><td data-label="Оценка" class="num"><span class="live-est">+1 923,03</span></td></tr>
+      <tr><td data-label="День">16.12*</td><td data-label="Закрытых циклов" class="num">3</td><td data-label="Комиссии тестового счёта" class="num">12,18</td><td data-label="Комиссии по ставкам реального счёта" class="num">21,96</td><td data-label="Разница комиссий" class="num">9,78</td><td data-label="На сайте" class="num pos">+564,37</td><td data-label="Оценка" class="num"><span class="live-est">+554,59</span></td></tr>
     </tbody>
+    <tfoot>
+      <tr class="total" id="fee-total"><td data-label="День">Итого по дням таблицы</td><td data-label="Закрытых циклов" class="num">98</td><td data-label="Комиссии тестового счёта" class="num">486,67</td><td data-label="Комиссии по ставкам реального счёта" class="num">809,81</td><td data-label="Разница комиссий" class="num">323,14</td><td data-label="На сайте" class="num">—</td><td data-label="Оценка" class="num">—</td></tr>
+    </tfoot>
   </table></div>
-  <p class="cap">Суммы комиссий в USDT.</p>
+  <p class="cap">Суммы комиссий в USDT. * 16.12 — сутки не завершены, снимок суточного отчёта в 22:08 МСК. В строке «Итого по дням таблицы» сложены циклы и комиссии показанных дней. Доходность и оценку по этим дням не складываем: в таблице только положительные дни, поэтому их сумма не равна результату периода. Изменение счёта с запуска R1 — на <a href="/">главной</a>, в строке «Итого».</p>
 </section>
 </div>
 <footer class="foot">
   <div class="wrap">
     <span class="brand brand-foot">BybitAITrader</span>
-    <p>Данные обновлены: 16.12.2026, 13:19 ULY (12:19 МСК). Источник: суточные отчёты бота и сводки BybitAITrader.</p>
+    <p>Данные обновлены: 16.12.2026, 19:34 UTC / 22:34 МСК. Источник: суточные отчёты бота и журнал сделок тестового счёта Bybit.</p>
   </div>
 </footer>
 
 <script>
-const LAUNCH = 145607.79;
-function fmt(x, sign) {
-  const neg = x < 0;
-  const v = Math.abs(x).toFixed(2).split('.');
-  const whole = v[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-  const body = whole + ',' + v[1];
-  if (!sign) return body;
-  if (x > 0) return '+' + body;
-  if (neg) return '−' + body;
-  return body;
-}
-function apply(days) {
-  if (!Array.isArray(days) || !days.length) return;
-  const today = days[days.length - 1];
-  const chg = document.getElementById('today-chg');
-  if (chg) {
-    chg.textContent = fmt(today.chg, true) + ' USDT';
-    chg.classList.toggle('pos', today.chg >= 0);
-  }
-  const end = document.getElementById('today-end');
-  if (end) end.textContent = fmt(today.end, false);
-  const now = document.getElementById('account-now');
-  if (now) now.textContent = fmt(today.end, false);
-  const since = document.getElementById('since-launch');
-  if (since) {
-    const d = today.end - LAUNCH;
-    since.textContent = fmt(d, true);
-    since.classList.toggle('pos', d >= 0);
-  }
-  const row = document.getElementById('today-row-chg');
-  if (row) row.textContent = fmt(today.chg, true);
-}
-async function refresh() {
-  try {
-    const r = await fetch('/data.json?ts=' + Date.now(), {cache: 'no-store'});
-    if (!r.ok) return;
-    apply(await r.json());
-  } catch (e) {}
-}
-refresh();
-setInterval(refresh, 30000);
+// Таблица этой страницы статична; итог периода показан на главной.
 </script>
 </body>
 </html>
