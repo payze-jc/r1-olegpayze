@@ -138,6 +138,19 @@ td.note { color:#9fd2ff; font-weight:500; font-size:12px; }
   .fee-table { font-size:12px; }
   .fee-table th, .fee-table td { padding:7px 6px; white-space:nowrap; }
 }
+
+@media (max-width:1009px) {
+  .fee-hint { display:none; }
+  .fee-table, .fee-table tbody, .fee-table tr, .fee-table td { display:block; width:100%; }
+  .fee-table thead { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  .fee-table tr { margin:0 0 10px; padding:8px 10px 6px; border:1px solid var(--line); border-radius:12px; background:rgba(7,6,26,.35); }
+  .fee-table td { display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding:5px 0; border-bottom:1px solid var(--line); white-space:normal; text-align:right; font-size:14px; }
+  .fee-table td:last-child { border-bottom:0; display:flex; }
+  .fee-table td::before { content:attr(data-label); color:var(--muted); font-weight:600; font-size:12px; text-align:left; line-height:1.35; }
+  .fee-table td:first-child { font-weight:700; font-size:16px; padding-top:2px; }
+  .fee-table td .live-est { display:inline; margin:0; font-size:14px; }
+  .tablewrap { overflow:visible; }
+}
 </style>
 </head>
 <body>
@@ -157,21 +170,20 @@ td.note { color:#9fd2ff; font-weight:500; font-size:12px; }
     <li>Те же части пересчитываются по ставкам из записей реального счёта: мейкер 0,036%, тейкер 0,10%. Выход считается мейкером, 0,036%.</li>
     <li>Оценка = доходность на сайте минус разница комиссий. Доходность на сайте — изменение счёта за сутки, вместе с переоценкой открытых позиций. Поправка касается только комиссий циклов, закрытых в этот день.</li>
   </ul>
-  <p class="cap fee-hint">На узком экране таблицу можно прокрутить вбок.</p>
-  <div class="tablewrap"><table class="fee-table">
+    <div class="tablewrap"><table class="fee-table">
     <thead><tr><th>День</th><th class="num">Закрытых циклов</th><th class="num">Комиссии тестового счёта</th><th class="num">Комиссии по ставкам реального счёта</th><th class="num">Разница комиссий</th><th class="num">На сайте</th><th class="num">Оценка</th></tr></thead>
     <tbody>
-      <tr><td>29.11</td><td class="num">16</td><td class="num">14,59</td><td class="num">24,01</td><td class="num">9,42</td><td class="num pos">+779,94</td><td class="num"><span class="live-est">+770,52</span></td></tr>
-      <tr><td>30.11</td><td class="num">17</td><td class="num">22,15</td><td class="num">36,37</td><td class="num">14,22</td><td class="num pos">+362,42</td><td class="num"><span class="live-est">+348,20</span></td></tr>
-      <tr><td>03.12</td><td class="num">3</td><td class="num">59,72</td><td class="num">97,89</td><td class="num">38,17</td><td class="num pos">+3 261,35</td><td class="num"><span class="live-est">+3 223,18</span></td></tr>
-      <tr><td>06.12</td><td class="num">14</td><td class="num">163,38</td><td class="num">269,02</td><td class="num">105,64</td><td class="num pos">+8 434,48</td><td class="num"><span class="live-est">+8 328,84</span></td></tr>
-      <tr><td>08.12</td><td class="num">2</td><td class="num">22,09</td><td class="num">36,25</td><td class="num">14,16</td><td class="num pos">+1 624,96</td><td class="num"><span class="live-est">+1 610,80</span></td></tr>
-      <tr><td>09.12</td><td class="num">18</td><td class="num">46,16</td><td class="num">75,78</td><td class="num">29,62</td><td class="num pos">+1 106,87</td><td class="num"><span class="live-est">+1 077,25</span></td></tr>
-      <tr><td>11.12</td><td class="num">2</td><td class="num">46,58</td><td class="num">76,24</td><td class="num">29,66</td><td class="num pos">+2 061,63</td><td class="num"><span class="live-est">+2 031,97</span></td></tr>
-      <tr><td>12.12</td><td class="num">3</td><td class="num">13,48</td><td class="num">22,09</td><td class="num">8,61</td><td class="num pos">+242,83</td><td class="num"><span class="live-est">+234,22</span></td></tr>
-      <tr><td>13.12</td><td class="num">5</td><td class="num">5,91</td><td class="num">9,74</td><td class="num">3,83</td><td class="num pos">+135,08</td><td class="num"><span class="live-est">+131,25</span></td></tr>
-      <tr><td>15.12</td><td class="num">11</td><td class="num">52,66</td><td class="num">94,99</td><td class="num">42,33</td><td class="num pos">+1 805,62</td><td class="num"><span class="live-est">+1 763,29</span></td></tr>
-      <tr><td>16.12</td><td class="num">2</td><td class="num">7,12</td><td class="num">12,85</td><td class="num">5,73</td><td class="num pos">+149,45</td><td class="num"><span class="live-est">+143,72</span></td></tr>
+      <tr><td data-label="День">29.11</td><td data-label="Закрытых циклов" class="num">16</td><td data-label="Комиссии тестового счёта" class="num">14,59</td><td data-label="Комиссии по ставкам реального счёта" class="num">24,01</td><td data-label="Разница комиссий" class="num">9,42</td><td data-label="На сайте" class="num pos">+779,94</td><td data-label="Оценка" class="num"><span class="live-est">+770,52</span></td></tr>
+      <tr><td data-label="День">30.11</td><td data-label="Закрытых циклов" class="num">17</td><td data-label="Комиссии тестового счёта" class="num">22,15</td><td data-label="Комиссии по ставкам реального счёта" class="num">36,37</td><td data-label="Разница комиссий" class="num">14,22</td><td data-label="На сайте" class="num pos">+362,42</td><td data-label="Оценка" class="num"><span class="live-est">+348,20</span></td></tr>
+      <tr><td data-label="День">03.12</td><td data-label="Закрытых циклов" class="num">3</td><td data-label="Комиссии тестового счёта" class="num">59,72</td><td data-label="Комиссии по ставкам реального счёта" class="num">97,89</td><td data-label="Разница комиссий" class="num">38,17</td><td data-label="На сайте" class="num pos">+3 261,35</td><td data-label="Оценка" class="num"><span class="live-est">+3 223,18</span></td></tr>
+      <tr><td data-label="День">06.12</td><td data-label="Закрытых циклов" class="num">14</td><td data-label="Комиссии тестового счёта" class="num">163,38</td><td data-label="Комиссии по ставкам реального счёта" class="num">269,02</td><td data-label="Разница комиссий" class="num">105,64</td><td data-label="На сайте" class="num pos">+8 434,48</td><td data-label="Оценка" class="num"><span class="live-est">+8 328,84</span></td></tr>
+      <tr><td data-label="День">08.12</td><td data-label="Закрытых циклов" class="num">2</td><td data-label="Комиссии тестового счёта" class="num">22,09</td><td data-label="Комиссии по ставкам реального счёта" class="num">36,25</td><td data-label="Разница комиссий" class="num">14,16</td><td data-label="На сайте" class="num pos">+1 624,96</td><td data-label="Оценка" class="num"><span class="live-est">+1 610,80</span></td></tr>
+      <tr><td data-label="День">09.12</td><td data-label="Закрытых циклов" class="num">18</td><td data-label="Комиссии тестового счёта" class="num">46,16</td><td data-label="Комиссии по ставкам реального счёта" class="num">75,78</td><td data-label="Разница комиссий" class="num">29,62</td><td data-label="На сайте" class="num pos">+1 106,87</td><td data-label="Оценка" class="num"><span class="live-est">+1 077,25</span></td></tr>
+      <tr><td data-label="День">11.12</td><td data-label="Закрытых циклов" class="num">2</td><td data-label="Комиссии тестового счёта" class="num">46,58</td><td data-label="Комиссии по ставкам реального счёта" class="num">76,24</td><td data-label="Разница комиссий" class="num">29,66</td><td data-label="На сайте" class="num pos">+2 061,63</td><td data-label="Оценка" class="num"><span class="live-est">+2 031,97</span></td></tr>
+      <tr><td data-label="День">12.12</td><td data-label="Закрытых циклов" class="num">3</td><td data-label="Комиссии тестового счёта" class="num">13,48</td><td data-label="Комиссии по ставкам реального счёта" class="num">22,09</td><td data-label="Разница комиссий" class="num">8,61</td><td data-label="На сайте" class="num pos">+242,83</td><td data-label="Оценка" class="num"><span class="live-est">+234,22</span></td></tr>
+      <tr><td data-label="День">13.12</td><td data-label="Закрытых циклов" class="num">5</td><td data-label="Комиссии тестового счёта" class="num">5,91</td><td data-label="Комиссии по ставкам реального счёта" class="num">9,74</td><td data-label="Разница комиссий" class="num">3,83</td><td data-label="На сайте" class="num pos">+135,08</td><td data-label="Оценка" class="num"><span class="live-est">+131,25</span></td></tr>
+      <tr><td data-label="День">15.12</td><td data-label="Закрытых циклов" class="num">11</td><td data-label="Комиссии тестового счёта" class="num">52,66</td><td data-label="Комиссии по ставкам реального счёта" class="num">94,99</td><td data-label="Разница комиссий" class="num">42,33</td><td data-label="На сайте" class="num pos">+1 805,62</td><td data-label="Оценка" class="num"><span class="live-est">+1 763,29</span></td></tr>
+      <tr><td data-label="День">16.12</td><td data-label="Закрытых циклов" class="num">2</td><td data-label="Комиссии тестового счёта" class="num">7,12</td><td data-label="Комиссии по ставкам реального счёта" class="num">12,85</td><td data-label="Разница комиссий" class="num">5,73</td><td data-label="На сайте" class="num pos">+149,45</td><td data-label="Оценка" class="num"><span class="live-est">+143,72</span></td></tr>
     </tbody>
   </table></div>
   <p class="cap">Суммы комиссий в USDT.</p>
