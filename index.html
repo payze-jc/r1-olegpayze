@@ -177,7 +177,7 @@ tr.total td { font-weight:700; border-top:1px solid rgba(196,166,255,.45); borde
   <div class="wrap">
     <h1>Торговый бот R1: <span class="h1-accent">результаты обкатки</span></h1>
     <div class="disclaimer">Обкатка на тестовом счёте биржи, без реальных денег. Не является предложением инвестировать.</div>
-    <p class="diff-note">Тестовый счёт считает сделки по ценам биржи, но заявки не попадают в реальный стакан. В таблице по дням указан результат закрытых циклов R1 за эти сутки. Оценка для реального счёта — пересчёт изменения счёта за сутки с поправкой только на комиссии, записанные на реальном счёте: мейкер 0,036%, тейкер 0,10%. Проскальзывание в оценку не входит. Это не результат реального счёта. <a href="/proverka/">Как посчитана оценка</a>.</p>
+    <p class="diff-note">Тестовый счёт считает сделки по ценам биржи, но заявки не попадают в реальный стакан. В таблице по дням указан результат закрытых циклов R1 за эти сутки. Оценка для реального счёта под результатом закрытых циклов — этот результат за вычетом разницы комиссий по ставкам реального и тестового счёта: на реальном счёте мейкер 0,036%, тейкер 0,10%. Проскальзывание в оценку не входит. Это не результат реального счёта. <a href="/proverka/">Как посчитана оценка</a>.</p>
   </div>
 </div>
 <div class="wrap page">
@@ -186,6 +186,7 @@ tr.total td { font-weight:700; border-top:1px solid rgba(196,166,255,.45); borde
   <div>
     <div class="lbl">Закрытые циклы за сегодня, <span id="today-date">16.12.2026</span></div>
     <div class="big pos" id="today-chg">+275,89 USDT</div>
+    <div class="live-est">оценка для реального счёта: <span id="today-est">+266,11</span> USDT</div>
   </div>
   <div class="sub">
     Счёт на начало суток (00:00 UTC / 03:00 МСК): <span id="today-start">156 529,36</span> USDT<br>
@@ -198,7 +199,7 @@ tr.total td { font-weight:700; border-top:1px solid rgba(196,166,255,.45); borde
   <div class="kpi"><div class="k">Счёт сейчас</div><div class="v" id="account-now">157 023,41</div><div class="s">USDT, снимок <span id="account-time">16.12 19:34 UTC / 22:34 МСК</span></div></div>
   <div class="kpi"><div class="k">Счёт на старте R1</div><div class="v">145 607,79</div><div class="s">USDT, 26.11.2026 20:19 UTC / 23:19 МСК</div></div>
   <div class="kpi"><div class="k">Изменение счёта с запуска</div><div class="v pos" id="since-launch">+11 415,62</div><div class="s">USDT, с переоценкой открытых позиций, снимок <span id="since-time">16.12 19:34 UTC / 22:34 МСК</span></div></div>
-  <div class="kpi"><div class="k">Закрытые циклы R1</div><div class="v" id="closed-n">149</div><div class="s">из них убыточных 0; результат <span id="closed-pnl">+11 322,96</span> USDT по журналу Bybit, на <span id="closed-time">16.12 19:34 UTC / 22:34 МСК</span></div></div>
+  <div class="kpi"><div class="k">Закрытые циклы R1</div><div class="v" id="closed-n">149</div><div class="s">из них убыточных 0; результат <span id="closed-pnl">+11 322,96</span> USDT по журналу Bybit, на <span id="closed-time">16.12 19:34 UTC / 22:34 МСК</span><br>оценка для реального счёта: <span class="live-est" id="closed-est" style="display:inline;margin-top:0">+10 921,82</span> USDT</div></div>
 </div>
 
 <section>
@@ -217,15 +218,15 @@ tr.total td { font-weight:700; border-top:1px solid rgba(196,166,255,.45); borde
   <h2>Таблица по дням</h2>
   <p class="cap">Сутки по UTC: с 00:00 UTC / 03:00 МСК. Суммы в USDT.</p>
   <div class="tablewrap"><table>
-    <thead><tr><th>День, 2026</th><th class="num">Закрытые циклы, USDT</th><th class="num">В том числе фандинг, USDT</th><th class="num">Закрытых циклов</th><th></th></tr></thead>
+    <thead><tr><th>День, 2026</th><th class="num">Закрытые циклы, USDT<br><span class="live-est">оценка для реального счёта</span></th><th class="num">В том числе фандинг, USDT</th><th class="num">Закрытых циклов</th><th></th></tr></thead>
     <tbody>
-    <tr class="today" id="today-row"><td>16.12 · сегодня</td><td class="num pos" id="today-row-chg">+275,89</td><td class="num pos fund">+0,10</td><td class="num">3</td><td class="note">не завершены, 22:08 МСК</td></tr><tr class=""><td>15.12</td><td class="num pos">+1 202,39</td><td class="num fund">−6,38</td><td class="num">11</td><td class="note"></td></tr><tr class=""><td>14.12</td><td class="num pos">+267,79</td><td class="num pos fund">+1,31</td><td class="num">6</td><td class="note"></td></tr><tr class=""><td>13.12</td><td class="num pos">+83,94</td><td class="num fund">−0,07</td><td class="num">5</td><td class="note"></td></tr><tr class=""><td>12.12</td><td class="num pos">+293,79</td><td class="num pos fund">+3,84</td><td class="num">3</td><td class="note"></td></tr><tr class=""><td>11.12</td><td class="num pos">+1 111,75</td><td class="num pos fund">+11,31</td><td class="num">2</td><td class="note"></td></tr><tr class=""><td>10.12</td><td class="num pos">+169,18</td><td class="num fund">−0,25</td><td class="num">4</td><td class="note"></td></tr><tr class=""><td>09.12</td><td class="num pos">+882,32</td><td class="num pos fund">+1,54</td><td class="num">18</td><td class="note"></td></tr><tr class=""><td>08.12</td><td class="num pos">+419,64</td><td class="num fund">−0,29</td><td class="num">2</td><td class="note"></td></tr><tr class=""><td>07.12</td><td class="num pos">+164,82</td><td class="num fund">−0,23</td><td class="num">7</td><td class="note"></td></tr><tr class=""><td>06.12</td><td class="num pos">+2 339,82</td><td class="num fund">−19,75</td><td class="num">14</td><td class="note"></td></tr><tr class=""><td>05.12</td><td class="num pos">+1 058,23</td><td class="num fund">−7,00</td><td class="num">3</td><td class="note"></td></tr><tr class=""><td>04.12</td><td class="num pos">+74,88</td><td class="num fund">0,00</td><td class="num">5</td><td class="note"></td></tr><tr class=""><td>03.12</td><td class="num pos">+1 251,13</td><td class="num fund">−18,31</td><td class="num">3</td><td class="note"></td></tr><tr class=""><td>02.12</td><td class="num pos">+37,86</td><td class="num pos fund">+0,18</td><td class="num">2</td><td class="note"></td></tr><tr class=""><td>01.12</td><td class="num pos">+178,47</td><td class="num fund">−0,51</td><td class="num">12</td><td class="note"></td></tr><tr class=""><td>30.11</td><td class="num pos">+404,85</td><td class="num fund">−1,28</td><td class="num">17</td><td class="note"></td></tr><tr class=""><td>29.11</td><td class="num pos">+866,73</td><td class="num pos fund">+5,94</td><td class="num">20</td><td class="note"></td></tr><tr class=""><td>28.11</td><td class="num pos">+158,40</td><td class="num fund">−0,25</td><td class="num">1</td><td class="note"></td></tr><tr class=""><td>27.11</td><td class="num pos">+79,10</td><td class="num fund">−0,03</td><td class="num">10</td><td class="note"></td></tr><tr class=""><td>26.11</td><td class="num pos">+1,98</td><td class="num fund">0,00</td><td class="num">1</td><td class="note"></td></tr>
+    <tr class="today" id="today-row"><td>16.12 · сегодня</td><td class="num pos" id="today-row-chg"><span id="today-row-main">+275,89</span><span class="live-est" id="today-row-est">+266,11</span></td><td class="num pos fund">+0,10</td><td class="num">3</td><td class="note">не завершены, 22:08 МСК</td></tr><tr class=""><td>15.12</td><td class="num pos">+1 202,39<span class="live-est">+1 160,06</span></td><td class="num fund">−6,38</td><td class="num">11</td><td class="note"></td></tr><tr class=""><td>14.12</td><td class="num pos">+267,79<span class="live-est">+258,30</span></td><td class="num pos fund">+1,31</td><td class="num">6</td><td class="note"></td></tr><tr class=""><td>13.12</td><td class="num pos">+83,94<span class="live-est">+80,11</span></td><td class="num fund">−0,07</td><td class="num">5</td><td class="note"></td></tr><tr class=""><td>12.12</td><td class="num pos">+293,79<span class="live-est">+285,18</span></td><td class="num pos fund">+3,84</td><td class="num">3</td><td class="note"></td></tr><tr class=""><td>11.12</td><td class="num pos">+1 111,75<span class="live-est">+1 082,09</span></td><td class="num pos fund">+11,31</td><td class="num">2</td><td class="note"></td></tr><tr class=""><td>10.12</td><td class="num pos">+169,18<span class="live-est">+163,16</span></td><td class="num fund">−0,25</td><td class="num">4</td><td class="note"></td></tr><tr class=""><td>09.12</td><td class="num pos">+882,32<span class="live-est">+852,70</span></td><td class="num pos fund">+1,54</td><td class="num">18</td><td class="note"></td></tr><tr class=""><td>08.12</td><td class="num pos">+419,64<span class="live-est">+405,48</span></td><td class="num fund">−0,29</td><td class="num">2</td><td class="note"></td></tr><tr class=""><td>07.12</td><td class="num pos">+164,82<span class="live-est">+158,42</span></td><td class="num fund">−0,23</td><td class="num">7</td><td class="note"></td></tr><tr class=""><td>06.12</td><td class="num pos">+2 339,82<span class="live-est">+2 234,18</span></td><td class="num fund">−19,75</td><td class="num">14</td><td class="note"></td></tr><tr class=""><td>05.12</td><td class="num pos">+1 058,23<span class="live-est">+1 023,27</span></td><td class="num fund">−7,00</td><td class="num">3</td><td class="note"></td></tr><tr class=""><td>04.12</td><td class="num pos">+74,88<span class="live-est">+70,94</span></td><td class="num fund">0,00</td><td class="num">5</td><td class="note"></td></tr><tr class=""><td>03.12</td><td class="num pos">+1 251,13<span class="live-est">+1 212,96</span></td><td class="num fund">−18,31</td><td class="num">3</td><td class="note"></td></tr><tr class=""><td>02.12</td><td class="num pos">+37,86<span class="live-est">+36,59</span></td><td class="num pos fund">+0,18</td><td class="num">2</td><td class="note"></td></tr><tr class=""><td>01.12</td><td class="num pos">+178,47<span class="live-est">+170,76</span></td><td class="num fund">−0,51</td><td class="num">12</td><td class="note"></td></tr><tr class=""><td>30.11</td><td class="num pos">+404,85<span class="live-est">+390,63</span></td><td class="num fund">−1,28</td><td class="num">17</td><td class="note"></td></tr><tr class=""><td>29.11</td><td class="num pos">+866,73<span class="live-est">+839,61</span></td><td class="num pos fund">+5,94</td><td class="num">20</td><td class="note"></td></tr><tr class=""><td>28.11</td><td class="num pos">+158,40<span class="live-est">+153,99</span></td><td class="num fund">−0,25</td><td class="num">1</td><td class="note"></td></tr><tr class=""><td>27.11</td><td class="num pos">+79,10<span class="live-est">+75,41</span></td><td class="num fund">−0,03</td><td class="num">10</td><td class="note"></td></tr><tr class=""><td>26.11</td><td class="num pos">+1,98<span class="live-est">+1,87</span></td><td class="num fund">0,00</td><td class="num">1</td><td class="note"></td></tr>
     </tbody>
     <tfoot>
-      <tr class="total" id="total-row"><td>Итого</td><td class="num pos" id="total-chg">+11 322,96</td><td class="num fund" id="total-fund">−30,13</td><td class="num">149</td><td class="note"></td></tr>
+      <tr class="total" id="total-row"><td>Итого</td><td class="num pos" id="total-chg"><span id="total-main">+11 322,96</span><span class="live-est" id="total-est">+10 921,82</span></td><td class="num fund" id="total-fund">−30,13</td><td class="num">149</td><td class="note"></td></tr>
     </tfoot>
   </table></div>
-  <p class="cap" style="margin-top:10px">Итого — сумма результата закрытых циклов по всем дням таблицы, 149 закрытых циклов с запуска R1. Столбец «В том числе фандинг» показывает фандинг, который уже входит в результат закрытых циклов этого дня; к результату дня он не прибавляется. Изменение счёта с запуска указано отдельно, в карточке «Изменение счёта с запуска»: оно включает переоценку открытых позиций и не равно сумме закрытых циклов.</p>
+  <p class="cap" style="margin-top:10px">Итого — сумма результата закрытых циклов по всем дням таблицы, 149 закрытых циклов с запуска R1. Столбец «В том числе фандинг» показывает фандинг, который уже входит в результат закрытых циклов этого дня; к результату дня он не прибавляется. Под результатом закрытых циклов указана оценка для реального счёта: тот же результат за вычетом разницы комиссий по ставкам реального и тестового счёта. Проскальзывание в оценку не входит. Это не результат реального счёта. Изменение счёта с запуска указано отдельно, в карточке «Изменение счёта с запуска»: оно включает переоценку открытых позиций и не равно сумме закрытых циклов.</p>
 </section>
 
 
@@ -271,10 +272,9 @@ function apply(data) {
     chg.textContent = fmt(today.realized, true) + ' USDT';
     chg.classList.toggle('pos', today.realized >= 0);
   }
-  if (typeof today.est === 'number') setText('today-est', fmt(today.est, true));
   if (typeof today.start === 'number') setText('today-start', fmt(today.start, false));
   if (typeof today.end === 'number') setText('today-end', fmt(today.end, false));
-  const row = document.getElementById('today-row-chg');
+  const row = document.getElementById('today-row-main');
   if (row && typeof today.realized === 'number') {
     row.textContent = fmt(today.realized, true);
   }
@@ -287,10 +287,10 @@ function apply(data) {
     const el = document.getElementById('since-launch');
     if (el) { el.textContent = fmt(d, true); el.classList.toggle('pos', d >= 0); }
     const closed = data.closed_cycles;
-    const total = document.getElementById('total-chg');
+    const total = document.getElementById('total-main');
     if (total && closed && typeof closed.realized === 'number') {
       total.textContent = fmt(closed.realized, true);
-      total.classList.toggle('pos', closed.realized >= 0);
+      total.parentElement.classList.toggle('pos', closed.realized >= 0);
     }
   }
 }
