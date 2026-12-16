@@ -2,9 +2,11 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<link rel="icon" href="data:,">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.png" type="image/png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Как посчитана оценка доходности торгового бота R1 как на реальном счёте: пересчёт комиссий по закрытым циклам тестового счёта.">
+<link rel="canonical" href="https://r1.olegpayze.ru/proverka/">
 <title>Как посчитана оценка как на реальном счёте — торговый бот R1</title>
 <style>
 :root {
@@ -70,6 +72,7 @@ h1 { margin:0; font-size:clamp(32px, 4.6vw, 52px); line-height:1.08; letter-spac
 .kpi .v { font-size:24px; font-weight:700; margin-top:4px; letter-spacing:-.02em; }
 .kpi .s { color:var(--muted); font-size:12px; margin-top:4px; }
 section { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:22px 22px 18px; margin-bottom:16px; }
+section h1 { font-size:22px; margin:0 0 6px; letter-spacing:-.02em; }
 section h2 { font-size:22px; margin:0 0 6px; letter-spacing:-.02em; }
 section .cap { color:var(--muted); font-size:14px; margin:0 0 12px; }
 svg { width:100%; height:auto; display:block; }
@@ -146,7 +149,7 @@ td.note { color:#9fd2ff; font-weight:500; font-size:12px; }
 <div class="wrap page">
 <p class="back-link"><a href="/">← На главную</a></p>
 <section class="method" id="fee-check">
-  <h2>Как посчитана оценка как на реальном счёте</h2>
+  <h1>Как посчитана оценка как на реальном счёте</h1>
   <p class="cap">Это пересчёт комиссий по закрытым циклам R1, а не отдельный прогон на реальном счёте. Цены сделок не менялись. Проскальзывание и очередь заявок в расчёт не входят.</p>
   <ul>
     <li>Берутся закрытые циклы R1 тестового счёта за сутки UTC.</li>
