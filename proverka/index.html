@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Как посчитана оценка как на реальном счёте — торговый бот R1</title>
+<style>
+:root {
+  --bg:#07061a; --bg-soft:#0c0a26; --card:#12103a;
+  --line:rgba(140,150,255,.16); --text:#eef0ff; --muted:#a7acd6;
+  --accent:#3aa8ff; --accent-2:#8b5cf6; --pos:#8fe6b6; --radius:20px;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0; background:var(--bg); color:var(--text);
+  font:17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap { width:min(1120px, 100% - 40px); margin-inline:auto; }
+.top { position:sticky; top:0; z-index:10; background:rgba(7,6,26,.78); backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
+.top-in { display:flex; align-items:center; justify-content:space-between; height:68px; }
+.brand { display:inline-flex; align-items:center; gap:10px; color:var(--text); font-weight:700; font-size:22px; letter-spacing:-.01em; }
+.brand img { border-radius:9px; display:block; }
+.brand-tld { color:var(--accent); }
+.badge {
+  display:inline-flex; align-items:center; gap:8px;
+  padding:6px 14px; border-radius:999px;
+  border:1px solid rgba(58,168,255,.35);
+  background:rgba(58,168,255,.08);
+  color:#cfe6ff; font-size:14px; font-weight:600;
+}
+.dotlive { width:8px; height:8px; border-radius:50%; background:#4fd18b; box-shadow:0 0 0 4px rgba(79,209,139,.18); }
+.hero {
+  background:
+    radial-gradient(700px 420px at 10% 10%, rgba(58,168,255,.22), transparent 70%),
+    radial-gradient(640px 460px at 90% 20%, rgba(139,92,246,.26), transparent 70%),
+    var(--bg);
+  border-bottom:1px solid var(--line);
+  padding:48px 0 36px;
+}
+.eyebrow { margin:0 0 12px; color:var(--accent); font-weight:600; letter-spacing:.08em; text-transform:uppercase; font-size:14px; }
+h1 { margin:0; font-size:clamp(32px, 4.6vw, 52px); line-height:1.08; letter-spacing:-.025em; }
+.h1-accent {
+  background:linear-gradient(90deg, #55b6ff 0%, #9b72ff 100%);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.lead { margin:16px 0 0; font-size:clamp(17px, 1.6vw, 20px); line-height:1.55; color:#d4d7f2; }
+.disclaimer {
+  margin:22px 0 0; padding:14px 18px; border-radius:14px;
+  border:1px solid var(--line); background:rgba(18,16,58,.55); color:#d4d7f2; font-weight:600;
+}
+.page { padding:28px 0 12px; }
+.today-card {
+  background:
+    radial-gradient(500px 220px at 0% 0%, rgba(58,168,255,.18), transparent 70%),
+    linear-gradient(160deg, rgba(22,19,64,.96), rgba(14,12,43,.96));
+  border:1px solid rgba(85,182,255,.55);
+  border-radius:18px; padding:22px 24px; margin-bottom:18px;
+  display:flex; flex-wrap:wrap; gap:18px 40px; align-items:flex-end;
+  box-shadow:0 24px 60px rgba(0,0,0,.35);
+}
+.today-card .lbl { font-size:14px; color:#9fd2ff; font-weight:600; text-transform:uppercase; letter-spacing:.08em; }
+.today-card .big { font-size:44px; font-weight:700; line-height:1.1; letter-spacing:-.02em; }
+.today-card .sub { color:var(--muted); font-size:14px; }
+.kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:18px; }
+.kpi { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:18px 18px 16px; }
+.kpi .k { color:var(--muted); font-size:13px; }
+.kpi .v { font-size:24px; font-weight:700; margin-top:4px; letter-spacing:-.02em; }
+.kpi .s { color:var(--muted); font-size:12px; margin-top:4px; }
+section { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:22px 22px 18px; margin-bottom:16px; }
+section h2 { font-size:22px; margin:0 0 6px; letter-spacing:-.02em; }
+section .cap { color:var(--muted); font-size:14px; margin:0 0 12px; }
+svg { width:100%; height:auto; display:block; }
+.grid { stroke:rgba(140,150,255,.16); } .zero { stroke:rgba(167,172,214,.55); }
+.ax { font-size:12px; fill:#a7acd6; } .cur-lab { fill:#9fd2ff; font-weight:700; }
+.line { fill:none; stroke:#55b6ff; stroke-width:2.4; }
+.area { fill:rgba(58,168,255,.14); }
+.dot { fill:#55b6ff; } .dot-cur { fill:#9b72ff; stroke:#cfe6ff; stroke-width:2; }
+.cur-band { stroke:#9b72ff; stroke-dasharray:4 4; }
+.bar.pos { fill:#3aa8ff; }
+.bar.cur-pos { fill:#8b5cf6; stroke:#cfe6ff; stroke-width:2; }
+.cur-col { fill:rgba(139,92,246,.22); }
+.tablewrap { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; font-size:15px; }
+th, td { padding:10px 10px; border-bottom:1px solid var(--line); text-align:left; white-space:nowrap; }
+th { color:var(--muted); font-weight:600; font-size:13px; }
+td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+tr.today td { background:rgba(58,168,255,.12); font-weight:700; border-top:1px solid rgba(85,182,255,.55); border-bottom:1px solid rgba(85,182,255,.55); }
+.pos { color:var(--pos); }
+td.note { color:#9fd2ff; font-weight:500; font-size:12px; }
+.method li { color:#d4d7f2; font-size:15px; }
+.foot { padding:28px 0 40px; color:var(--muted); font-size:15px; }
+.foot .brand { font-size:19px; margin-bottom:12px; }
+.foot p { margin:0 0 8px; }
+@media (max-width:720px) {
+  .wrap { width:min(1120px, 100% - 32px); }
+  .kpis { grid-template-columns:repeat(2,1fr); }
+  .today-card .big { font-size:36px; }
+  th, td { padding:8px 6px; font-size:13px; }
+  td.note, th:last-child { display:none; }
+  td:first-child { white-space:normal; }
+  .sec { display:none; }
+  .ax { font-size:15px; }
+  .hero { padding:32px 0 24px; }
+}
+
+.line { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.6s ease forwards; }
+.area { opacity: 0; animation: fade 0.8s ease 0.7s forwards; }
+.dot, .dot-cur { opacity: 0; animation: fade 0.4s ease 1.1s forwards; }
+.bar { transform-box: fill-box; transform-origin: bottom; transform: scaleY(0); animation: grow 0.8s ease forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes fade { to { opacity: 1; } }
+@keyframes grow { to { transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .line, .area, .dot, .dot-cur, .bar { animation: none; opacity: 1; stroke-dashoffset: 0; transform: none; }
+}
+
+.live { display:inline-flex; align-items:center; gap:6px; margin-left:8px; color:#8fe6b6; font-size:12px; letter-spacing:.04em; text-transform:uppercase; }
+.live i { width:7px; height:7px; border-radius:50%; background:#4fd18b; box-shadow:0 0 0 4px rgba(79,209,139,.18); animation:pulse 1.6s ease infinite; }
+@keyframes pulse { 50% { opacity:.35; } }
+
+.live-est { display:block; margin-top:2px; font-size:12px; font-weight:500; color:#c4a6ff; letter-spacing:0; }
+.today-card .live-est { font-size:16px; margin-top:6px; font-weight:600; }
+.diff-note { margin-top:14px; color:#c8c4e6; font-size:14px; line-height:1.5; }
+.diff-note b { color:#c4a6ff; font-weight:600; }
+.diff-note a, .back-link a { color:#9fd2ff; }
+.back-link { margin:0 0 14px; font-size:15px; }
+
+.fee-hint { display:none; }
+@media (max-width:720px) {
+  .fee-hint { display:block; }
+  .fee-table th:last-child, .fee-table td:last-child { display:table-cell; }
+  .fee-table { font-size:12px; }
+  .fee-table th, .fee-table td { padding:7px 6px; white-space:nowrap; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <span class="brand">BybitAITrader</span>
+  </div>
+</header>
+<div class="wrap page">
+<p class="back-link"><a href="/">← На главную</a></p>
+<section class="method" id="fee-check">
+  <h2>Как посчитана оценка как на реальном счёте</h2>
+  <p class="cap">Это пересчёт комиссий по закрытым циклам R1, а не отдельный прогон на реальном счёте. Цены сделок не менялись. Проскальзывание и очередь заявок в расчёт не входят.</p>
+  <ul>
+    <li>Берутся закрытые циклы R1 тестового счёта за сутки UTC.</li>
+    <li>Комиссия входа раскладывается на мейкерскую и тейкерскую части по ставкам тестового счёта: до 14.12 мейкер 0,022% и тейкер 0,0605%, с 15.12 мейкер 0,02% и тейкер 0,055%.</li>
+    <li>Те же части пересчитываются по ставкам из записей реального счёта: мейкер 0,036%, тейкер 0,10%. Выход считается мейкером, 0,036%.</li>
+    <li>Оценка = доходность на сайте минус разница комиссий. Доходность на сайте — изменение счёта за сутки, вместе с переоценкой открытых позиций. Поправка касается только комиссий циклов, закрытых в этот день.</li>
+  </ul>
+  <p class="cap fee-hint">На узком экране таблицу можно прокрутить вбок.</p>
+  <div class="tablewrap"><table class="fee-table">
+    <thead><tr><th>День</th><th class="num">Закрытых циклов</th><th class="num">Комиссии тестового счёта</th><th class="num">Комиссии по ставкам реального счёта</th><th class="num">Разница комиссий</th><th class="num">На сайте</th><th class="num">Оценка</th></tr></thead>
+    <tbody>
+      <tr><td>29.11</td><td class="num">16</td><td class="num">14,59</td><td class="num">24,01</td><td class="num">9,42</td><td class="num pos">+779,94</td><td class="num"><span class="live-est">+770,52</span></td></tr>
+      <tr><td>30.11</td><td class="num">17</td><td class="num">22,15</td><td class="num">36,37</td><td class="num">14,22</td><td class="num pos">+362,42</td><td class="num"><span class="live-est">+348,20</span></td></tr>
+      <tr><td>03.12</td><td class="num">3</td><td class="num">59,72</td><td class="num">97,89</td><td class="num">38,17</td><td class="num pos">+3 261,35</td><td class="num"><span class="live-est">+3 223,18</span></td></tr>
+      <tr><td>06.12</td><td class="num">14</td><td class="num">163,38</td><td class="num">269,02</td><td class="num">105,64</td><td class="num pos">+8 434,48</td><td class="num"><span class="live-est">+8 328,84</span></td></tr>
+      <tr><td>08.12</td><td class="num">2</td><td class="num">22,09</td><td class="num">36,25</td><td class="num">14,16</td><td class="num pos">+1 624,96</td><td class="num"><span class="live-est">+1 610,80</span></td></tr>
+      <tr><td>09.12</td><td class="num">18</td><td class="num">46,16</td><td class="num">75,78</td><td class="num">29,62</td><td class="num pos">+1 106,87</td><td class="num"><span class="live-est">+1 077,25</span></td></tr>
+      <tr><td>11.12</td><td class="num">2</td><td class="num">46,58</td><td class="num">76,24</td><td class="num">29,66</td><td class="num pos">+2 061,63</td><td class="num"><span class="live-est">+2 031,97</span></td></tr>
+      <tr><td>12.12</td><td class="num">3</td><td class="num">13,48</td><td class="num">22,09</td><td class="num">8,61</td><td class="num pos">+242,83</td><td class="num"><span class="live-est">+234,22</span></td></tr>
+      <tr><td>13.12</td><td class="num">5</td><td class="num">5,91</td><td class="num">9,74</td><td class="num">3,83</td><td class="num pos">+135,08</td><td class="num"><span class="live-est">+131,25</span></td></tr>
+      <tr><td>15.12</td><td class="num">11</td><td class="num">52,66</td><td class="num">94,99</td><td class="num">42,33</td><td class="num pos">+1 805,62</td><td class="num"><span class="live-est">+1 763,29</span></td></tr>
+      <tr><td>16.12</td><td class="num">2</td><td class="num">7,12</td><td class="num">12,85</td><td class="num">5,73</td><td class="num pos">+149,45</td><td class="num"><span class="live-est">+143,72</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">Суммы комиссий в USDT.</p>
+</section>
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <span class="brand brand-foot">BybitAITrader</span>
+    <p>Данные обновлены: 16.12.2026, 13:19 ULY (12:19 МСК). Источник: суточные отчёты бота и сводки BybitAITrader.</p>
+  </div>
+</footer>
+
+<script>
+const LAUNCH = 145607.79;
+function fmt(x, sign) {
+  const neg = x < 0;
+  const v = Math.abs(x).toFixed(2).split('.');
+  const whole = v[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  const body = whole + ',' + v[1];
+  if (!sign) return body;
+  if (x > 0) return '+' + body;
+  if (neg) return '−' + body;
+  return body;
+}
+function apply(days) {
+  if (!Array.isArray(days) || !days.length) return;
+  const today = days[days.length - 1];
+  const chg = document.getElementById('today-chg');
+  if (chg) {
+    chg.textContent = fmt(today.chg, true) + ' USDT';
+    chg.classList.toggle('pos', today.chg >= 0);
+  }
+  const end = document.getElementById('today-end');
+  if (end) end.textContent = fmt(today.end, false);
+  const now = document.getElementById('account-now');
+  if (now) now.textContent = fmt(today.end, false);
+  const since = document.getElementById('since-launch');
+  if (since) {
+    const d = today.end - LAUNCH;
+    since.textContent = fmt(d, true);
+    since.classList.toggle('pos', d >= 0);
+  }
+  const row = document.getElementById('today-row-chg');
+  if (row) row.textContent = fmt(today.chg, true);
+}
+async function refresh() {
+  try {
+    const r = await fetch('/data.json?ts=' + Date.now(), {cache: 'no-store'});
+    if (!r.ok) return;
+    apply(await r.json());
+  } catch (e) {}
+}
+refresh();
+setInterval(refresh, 30000);
+</script>
+</body>
+</html>
