@@ -120,6 +120,20 @@ td.note { color:#9fd2ff; font-weight:500; font-size:12px; }
 .live { display:inline-flex; align-items:center; gap:6px; margin-left:8px; color:#8fe6b6; font-size:12px; letter-spacing:.04em; text-transform:uppercase; }
 .live i { width:7px; height:7px; border-radius:50%; background:#4fd18b; box-shadow:0 0 0 4px rgba(79,209,139,.18); animation:pulse 1.6s ease infinite; }
 @keyframes pulse { 50% { opacity:.35; } }
+
+.live-est { display:block; margin-top:2px; font-size:12px; font-weight:500; color:#c4a6ff; letter-spacing:0; }
+.today-card .live-est { font-size:16px; margin-top:6px; font-weight:600; }
+.diff-note { margin-top:14px; color:#c8c4e6; font-size:14px; line-height:1.5; }
+.diff-note b { color:#c4a6ff; font-weight:600; }
+.diff-note a, .back-link a { color:#9fd2ff; }
+
+.fee-hint { display:none; }
+@media (max-width:720px) {
+  .fee-hint { display:block; }
+  .fee-table th:last-child, .fee-table td:last-child { display:table-cell; }
+  .fee-table { font-size:12px; }
+  .fee-table th, .fee-table td { padding:7px 6px; white-space:nowrap; }
+}
 </style>
 </head>
 <body>
@@ -130,9 +144,9 @@ td.note { color:#9fd2ff; font-weight:500; font-size:12px; }
 </header>
 <div class="hero">
   <div class="wrap">
-    <p class="eyebrow">Олег Пайзе · команда HTDev · стратегия R1</p>
     <h1>Торговый бот R1: <span class="h1-accent">результаты обкатки</span></h1>
     <div class="disclaimer">Обкатка на тестовом счёте биржи, без реальных денег. Не является предложением инвестировать.</div>
+    <p class="diff-note">Тестовый счёт считает сделки по ценам биржи, но заявки не попадают в реальный стакан. <b>Мелкие цифры</b> рядом с доходностью — оценка той же доходности с поправкой только на комиссии, записанные на реальном счёте: мейкер 0,036%, тейкер 0,10%. Проскальзывание в оценку не входит. Это не результат реального счёта. <a href="/proverka/">Как посчитана оценка</a>.</p>
   </div>
 </div>
 <div class="wrap page">
@@ -141,6 +155,7 @@ td.note { color:#9fd2ff; font-weight:500; font-size:12px; }
   <div>
     <div class="lbl">Доходность за сегодня, <span id="today-date">16.12</span> <span class="live"><i></i>онлайн</span></div>
     <div class="big pos" id="today-chg">+149,45 USDT</div>
+    <div class="live-est">как на реальном счёте, оценка: +143,72 USDT</div>
   </div>
   <div class="sub">
     Счёт на начало суток (04:00 ULY / 03:00 МСК): 156 529,37 USDT<br>
@@ -172,12 +187,13 @@ td.note { color:#9fd2ff; font-weight:500; font-size:12px; }
   <h2>Таблица по дням</h2>
   <p class="cap">Сутки по UTC: с 04:00 ULY / 03:00 МСК. Суммы в USDT.</p>
   <div class="tablewrap"><table>
-    <thead><tr><th>День</th><th class="num">Доходность, USDT</th><th class="num sec">Счёт на начало суток</th><th class="num sec">Счёт на конец суток</th><th class="num sec">Зафиксировано по закрытым циклам</th><th></th></tr></thead>
+    <thead><tr><th>День</th><th class="num">Доходность, USDT<br><span class="live-est">мелким — оценка как на реальном счёте</span></th><th class="num sec">Счёт на начало суток</th><th class="num sec">Счёт на конец суток</th><th class="num sec">Зафиксировано по закрытым циклам</th><th></th></tr></thead>
     <tbody>
-    <tr class="today" id="today-row"><td>16.12 · сегодня</td><td class="num pos" id="today-row-chg">+149,45</td><td class="num sec">156 529,37</td><td class="num sec">156 678,82</td><td class="num sec">—</td><td class="note">текущие сутки, не завершены</td></tr><tr class=""><td>15.12</td><td class="num pos">+1 805,62</td><td class="num sec">154 723,75</td><td class="num sec">156 529,37</td><td class="num sec">—</td><td class="note"></td></tr><tr class=""><td>13.12</td><td class="num pos">+135,08</td><td class="num sec">155 177,39</td><td class="num sec">155 312,47</td><td class="num sec">+83,94</td><td class="note"></td></tr><tr class=""><td>12.12</td><td class="num pos">+242,83</td><td class="num sec">155 016,80</td><td class="num sec">155 259,63</td><td class="num sec">+278,03</td><td class="note"></td></tr><tr class=""><td>11.12</td><td class="num pos">+2 061,63</td><td class="num sec">152 866,13</td><td class="num sec">154 927,76</td><td class="num sec">+1 111,75</td><td class="note"></td></tr><tr class=""><td>09.12</td><td class="num pos">+1 106,87</td><td class="num sec">152 586,80</td><td class="num sec">153 693,67</td><td class="num sec">+882,32</td><td class="note"></td></tr><tr class=""><td>08.12</td><td class="num pos">+1 624,96</td><td class="num sec">151 027,48</td><td class="num sec">152 652,44</td><td class="num sec">+419,64</td><td class="note"></td></tr><tr class=""><td>06.12</td><td class="num pos">+8 434,48</td><td class="num sec">143 793,80</td><td class="num sec">152 228,28</td><td class="num sec">+2 339,82</td><td class="note"></td></tr><tr class=""><td>03.12</td><td class="num pos">+3 261,35</td><td class="num sec">145 447,48</td><td class="num sec">148 708,83</td><td class="num sec">+1 251,13</td><td class="note"></td></tr><tr class=""><td>30.11</td><td class="num pos">+362,42</td><td class="num sec">146 939,70</td><td class="num sec">147 302,12</td><td class="num sec">+391,14</td><td class="note"></td></tr><tr class=""><td>29.11</td><td class="num pos">+779,94</td><td class="num sec">145 790,11</td><td class="num sec">146 570,05</td><td class="num sec">+151,06</td><td class="note"></td></tr>
+    <tr class="today" id="today-row"><td>16.12 · сегодня</td><td class="num pos" id="today-row-chg">+149,45<span class="live-est">+143,72</span></td><td class="num sec">156 529,37</td><td class="num sec">156 678,82</td><td class="num sec">—</td><td class="note">текущие сутки, не завершены</td></tr><tr class=""><td>15.12</td><td class="num pos">+1 805,62<span class="live-est">+1 763,29</span></td><td class="num sec">154 723,75</td><td class="num sec">156 529,37</td><td class="num sec">—</td><td class="note"></td></tr><tr class=""><td>13.12</td><td class="num pos">+135,08<span class="live-est">+131,25</span></td><td class="num sec">155 177,39</td><td class="num sec">155 312,47</td><td class="num sec">+83,94</td><td class="note"></td></tr><tr class=""><td>12.12</td><td class="num pos">+242,83<span class="live-est">+234,22</span></td><td class="num sec">155 016,80</td><td class="num sec">155 259,63</td><td class="num sec">+278,03</td><td class="note"></td></tr><tr class=""><td>11.12</td><td class="num pos">+2 061,63<span class="live-est">+2 031,97</span></td><td class="num sec">152 866,13</td><td class="num sec">154 927,76</td><td class="num sec">+1 111,75</td><td class="note"></td></tr><tr class=""><td>09.12</td><td class="num pos">+1 106,87<span class="live-est">+1 077,25</span></td><td class="num sec">152 586,80</td><td class="num sec">153 693,67</td><td class="num sec">+882,32</td><td class="note"></td></tr><tr class=""><td>08.12</td><td class="num pos">+1 624,96<span class="live-est">+1 610,80</span></td><td class="num sec">151 027,48</td><td class="num sec">152 652,44</td><td class="num sec">+419,64</td><td class="note"></td></tr><tr class=""><td>06.12</td><td class="num pos">+8 434,48<span class="live-est">+8 328,84</span></td><td class="num sec">143 793,80</td><td class="num sec">152 228,28</td><td class="num sec">+2 339,82</td><td class="note"></td></tr><tr class=""><td>03.12</td><td class="num pos">+3 261,35<span class="live-est">+3 223,18</span></td><td class="num sec">145 447,48</td><td class="num sec">148 708,83</td><td class="num sec">+1 251,13</td><td class="note"></td></tr><tr class=""><td>30.11</td><td class="num pos">+362,42<span class="live-est">+348,20</span></td><td class="num sec">146 939,70</td><td class="num sec">147 302,12</td><td class="num sec">+391,14</td><td class="note"></td></tr><tr class=""><td>29.11</td><td class="num pos">+779,94<span class="live-est">+770,52</span></td><td class="num sec">145 790,11</td><td class="num sec">146 570,05</td><td class="num sec">+151,06</td><td class="note"></td></tr>
     </tbody>
   </table></div>
 </section>
+
 
 <section class="method">
   <h2>Как считаются цифры</h2>
