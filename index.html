@@ -170,7 +170,7 @@ tr.total td { font-weight:700; border-top:1px solid rgba(196,166,255,.45); borde
   <div>
     <div class="lbl">Доходность за сегодня, <span id="today-date">16.12</span></div>
     <div class="big pos" id="today-chg">+564,37 USDT</div>
-    <div class="live-est">как на реальном счёте, оценка: <span id="today-est">+554,59</span> USDT</div>
+    <div class="live-est">оценка для реального счёта: <span id="today-est">+554,59</span> USDT</div>
   </div>
   <div class="sub">
     Счёт на начало суток (00:00 UTC / 03:00 МСК): <span id="today-start">156 529,36</span> USDT<br>
@@ -202,7 +202,7 @@ tr.total td { font-weight:700; border-top:1px solid rgba(196,166,255,.45); borde
   <h2>Таблица по дням</h2>
   <p class="cap">Сутки по UTC: с 00:00 UTC / 03:00 МСК. Суммы в USDT.</p>
   <div class="tablewrap"><table>
-    <thead><tr><th>День</th><th class="num">Доходность, USDT<br><span class="live-est">мелким — оценка как на реальном счёте</span></th><th class="num sec">Счёт на начало суток</th><th class="num sec">Счёт на конец суток</th><th class="num sec">Зафиксировано по закрытым циклам</th><th></th></tr></thead>
+    <thead><tr><th>День, 2026</th><th class="num">Доходность, USDT<br><span class="live-est">оценка для реального счёта</span></th><th class="num sec">Счёт на начало суток</th><th class="num sec">Счёт на конец суток</th><th class="num sec">Зафиксировано по закрытым циклам</th><th></th></tr></thead>
     <tbody>
     <tr class="today" id="today-row"><td>16.12 · сегодня</td><td class="num pos" id="today-row-chg">+564,37<span class="live-est">+554,59</span></td><td class="num sec">156 529,36</td><td class="num sec">157 093,73</td><td class="num sec">+275,89</td><td class="note">не завершены, 22:08 МСК</td></tr><tr class=""><td>15.12</td><td class="num pos">+1 965,36<span class="live-est">+1 923,03</span></td><td class="num sec">154 723,76</td><td class="num sec">156 689,12</td><td class="num sec">+1 202,39</td><td class="note"></td></tr><tr class=""><td>13.12</td><td class="num pos">+204,92<span class="live-est">+201,09</span></td><td class="num sec">155 177,39</td><td class="num sec">155 382,31</td><td class="num sec">+83,94</td><td class="note"></td></tr><tr class=""><td>12.12</td><td class="num pos">+168,66<span class="live-est">+160,05</span></td><td class="num sec">155 016,81</td><td class="num sec">155 185,47</td><td class="num sec">+293,79</td><td class="note"></td></tr><tr class=""><td>11.12</td><td class="num pos">+2 061,63<span class="live-est">+2 031,97</span></td><td class="num sec">152 866,13</td><td class="num sec">154 927,76</td><td class="num sec">+1 111,75</td><td class="note"></td></tr><tr class=""><td>09.12</td><td class="num pos">+1 106,87<span class="live-est">+1 077,25</span></td><td class="num sec">152 586,80</td><td class="num sec">153 693,67</td><td class="num sec">+882,32</td><td class="note"></td></tr><tr class=""><td>08.12</td><td class="num pos">+1 624,96<span class="live-est">+1 610,80</span></td><td class="num sec">151 027,48</td><td class="num sec">152 652,44</td><td class="num sec">+419,64</td><td class="note"></td></tr><tr class=""><td>06.12</td><td class="num pos">+8 434,48<span class="live-est">+8 328,84</span></td><td class="num sec">143 793,80</td><td class="num sec">152 228,28</td><td class="num sec">+2 339,82</td><td class="note"></td></tr><tr class=""><td>03.12</td><td class="num pos">+3 261,35<span class="live-est">+3 223,18</span></td><td class="num sec">145 447,48</td><td class="num sec">148 708,83</td><td class="num sec">+1 251,13</td><td class="note"></td></tr><tr class=""><td>30.11</td><td class="num pos">+362,42<span class="live-est">+348,20</span></td><td class="num sec">146 939,70</td><td class="num sec">147 302,12</td><td class="num sec">+404,85</td><td class="note"></td></tr><tr class=""><td>29.11</td><td class="num pos">+779,94<span class="live-est">+752,82</span></td><td class="num sec">145 790,11</td><td class="num sec">146 570,05</td><td class="num sec">+866,74</td><td class="note"></td></tr>
     </tbody>
@@ -219,7 +219,7 @@ tr.total td { font-weight:700; border-top:1px solid rgba(196,166,255,.45); borde
   <ul>
     <li>Счёт — стоимость счёта с учётом переоценки открытых позиций. Доходность за день — счёт на конец суток минус счёт на начало суток (00:00 UTC), в USDT.</li>
     <li>Конец суток берётся из суточного отчёта бота. Снимок в этом отчёте делается около 23:09 UTC, примерно за 50 минут до конца суток.</li>
-    <li>В таблице и на графиках показаны только дни с положительной доходностью.</li>
+    <li>В таблице и на графиках показаны только дни с положительной доходностью. Дни, когда счёт за сутки снизился, не показаны. Это снижение отражено в «Итого»: оно считается по стоимости счёта с запуска, а не как сумма показанных дней.</li>
     <li>«Итого» — изменение счёта с запуска R1: текущая стоимость счёта минус стоимость счёта на старте, 145 607,79 USDT. Это не сумма дней из таблицы.</li>
     <li>В колонке «Зафиксировано по закрытым циклам» — результат закрытых циклов R1 за эти сутки по журналу Bybit.</li>
     <li>Обкатка идёт с 26.11.2026 23:19 МСК. Период пришёлся на отскок рынка после коррекции; на падающем рынке стратегия пока не проверялась.</li>
