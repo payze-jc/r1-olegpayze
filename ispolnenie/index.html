@@ -210,6 +210,17 @@ section ul.lim li { color:#d4d7f2; font-size:15px; margin:4px 0; }
 .cap a, section p a, section li a { color:#9fd2ff; }
 .cmp th:last-child { display:table-cell; }
 @media (max-width:720px) { .scen { grid-template-columns:1fr; } .cmp th, .cmp td { padding:8px 6px; font-size:13px; } .scen .v { font-size:26px; } }
+@media (max-width:560px) {
+  .cmp.diff, .cmp.diff tbody, .cmp.diff tr, .cmp.diff td { display:block; width:100%; }
+  .cmp.diff thead { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  .cmp.diff tr { margin:0 0 10px; padding:8px 10px 6px; border:1px solid var(--line); border-radius:12px; background:rgba(7,6,26,.35); }
+  .cmp.diff td { display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding:5px 0; border-bottom:1px solid var(--line); white-space:normal; text-align:right; font-size:14px; }
+  .cmp.diff td:last-child { border-bottom:0; }
+  .cmp.diff td:first-child { display:block; font-weight:700; font-size:15px; text-align:left; padding-top:2px; }
+  .cmp.diff td:nth-child(2)::before { content:"Реалистичный"; color:var(--muted); font-weight:600; font-size:12px; text-align:left; }
+  .cmp.diff td:nth-child(3)::before { content:"Пессимистичный"; color:var(--muted); font-weight:600; font-size:12px; text-align:left; }
+  .cmp.diff tr.emph { border-color:rgba(196,166,255,.45); background:rgba(139,92,246,.10); }
+}
 </style>
 <body>
 <header class="top">
@@ -253,7 +264,7 @@ section ul.lim li { color:#d4d7f2; font-size:15px; margin:4px 0; }
 <section id="diff">
   <h2>Из чего складывается разница с закрытыми циклами</h2>
   <p class="cap">USDT, относительно результата закрытых циклов +11 411,65. «Итого разница» — разница между результатом закрытых циклов и итогом сценария. Составляющие округлены до копеек, поэтому в пессимистичном сценарии их сумма отличается от «Итого разница» на 0,01.</p>
-  <div class="tablewrap"><table class="cmp">
+  <div class="tablewrap"><table class="cmp diff">
     <thead><tr><th>Составляющая</th><th class="num">Реалистичный</th><th class="num">Пессимистичный</th></tr></thead>
     <tbody>
       <tr><td>Комиссии реального счёта: мейкер 0,036%, тейкер 0,10%</td><td class="num">−404,79</td><td class="num">−404,79</td></tr>
