@@ -187,6 +187,12 @@ tr.total td { font-weight:700; }
 }
 
 .fee-table th { white-space:normal; }
+
+/* Numeric values in stacked fee cards stay on one line, including the total (no break at the thousands space) */
+@media (max-width:1009px) {
+  .fee-table td.num, .fee-table tfoot td.num { white-space:nowrap; }
+  .fee-table td.num::before, .fee-table tfoot td.num::before { white-space:normal; min-width:0; }
+}
 </style>
 </head>
 <body>
