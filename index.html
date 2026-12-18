@@ -141,6 +141,11 @@ td.note { color:#9fd2ff; font-weight:500; font-size:12px; }
 
 .live-est { display:block; margin-top:2px; font-size:12px; font-weight:500; color:#c4a6ff; letter-spacing:0; }
 .today-card .live-est { font-size:16px; margin-top:6px; font-weight:600; }
+.today-card .day-equity { flex:1 0 100%; border-top:1px solid rgba(85,182,255,.28); padding-top:14px; font-size:24px; font-weight:700; line-height:1.3; letter-spacing:-.01em; }
+.today-card .day-equity .day-equity-note { display:block; margin-top:4px; font-size:14px; font-weight:500; color:var(--muted); letter-spacing:0; }
+@media (max-width:720px) {
+  .today-card .day-equity { font-size:20px; }
+}
 .diff-note { margin-top:14px; color:#c8c4e6; font-size:14px; line-height:1.5; }
 .diff-note b { color:#c4a6ff; font-weight:600; }
 .diff-note a, .back-link a { color:#9fd2ff; }
@@ -197,6 +202,7 @@ tr.total td { font-weight:700; border-top:1px solid rgba(196,166,255,.45); borde
     Последний снимок: <span id="today-end">157 214,67</span> USDT в <span id="today-time">07:45 UTC / 10:45 МСК</span> 18.12<br>
     Сутки не завершены, показан последний снимок.
   </div>
+  <div class="day-equity">Изменение счёта с начала суток: <span id="today-equity-chg" class="pos">+569,93</span> USDT<span class="day-equity-note">Это изменение стоимости счёта с переоценкой открытых позиций с 00:00 UTC / 03:00 МСК до последнего снимка, а не результат закрытых циклов.</span></div>
 </div>
 
 <div class="kpis">
@@ -278,6 +284,13 @@ function apply(data) {
   }
   if (typeof today.start === 'number') setText('today-start', fmt(today.start, false));
   if (typeof today.end === 'number') setText('today-end', fmt(today.end, false));
+  const eq = document.getElementById('today-equity-chg');
+  if (eq) {
+    let v = null;
+    if (typeof today.chg === 'number') v = today.chg;
+    else if (typeof today.end === 'number' && typeof today.start === 'number') v = Math.round((today.end - today.start) * 100) / 100;
+    if (v !== null) { eq.textContent = fmt(v, true); eq.classList.toggle('pos', v >= 0); }
+  }
   const row = document.getElementById('today-row-main');
   if (row && typeof today.realized === 'number') {
     row.textContent = fmt(today.realized, true);
