@@ -180,6 +180,15 @@ tr.total td { font-weight:700; border-top:1px solid rgba(196,166,255,.45); borde
 @media (max-width:359px) {
   .tablewrap table th, .tablewrap table td { padding-left:2px; padding-right:2px; }
 }
+
+/* Big figures stay on one line: no break at the thousands space on narrow screens */
+.kpi .v, .today-card .big { white-space:nowrap; }
+@media (max-width:359px) {
+  .kpi { padding-left:10px; padding-right:10px; }
+  .kpi .v { font-size:21px; }
+  .today-card { padding-left:16px; padding-right:16px; }
+  .today-card .big { font-size:32px; }
+}
 </style>
 </head>
 <body>
