@@ -1,15 +1,15 @@
 {
   "launch": 145607.79,
   "account": {
-    "equity": 130589.66,
-    "time_utc": "2026-12-22T18:56:00Z",
-    "label": "22.12 18:56 UTC / 21:56 МСК"
+    "equity": 132396.0,
+    "time_utc": "2026-12-22T21:53:00Z",
+    "label": "22.12 21:53 UTC / 00:53 МСК"
   },
   "closed_cycles": {
-    "n": 220,
-    "realized": 13049.89,
+    "n": 250,
+    "realized": 13303.42,
     "losing": 0,
-    "label": "22.12 18:56 UTC / 21:56 МСК"
+    "label": "22.12 21:53 UTC / 00:53 МСК"
   },
   "days": [
     {
@@ -457,18 +457,18 @@
     {
       "date": "2026-12-22",
       "start": 125139.87,
-      "end": 130589.66,
-      "chg": 5449.79,
-      "realized": 278.75,
-      "closed": 6,
-      "fee_test": 11.73,
-      "fee_real": 13.86,
-      "fee_diff": 2.13,
-      "est": 276.62,
+      "end": 132396.0,
+      "chg": 7256.13,
+      "realized": 532.28,
+      "closed": 36,
+      "fee_test": 24.83,
+      "fee_real": 31.89,
+      "fee_diff": 7.06,
+      "est": 525.22,
       "partial": true,
-      "snapshot_utc": "2026-12-22T18:56:00Z",
+      "snapshot_utc": "2026-12-22T21:53:00Z",
       "src": "журнал Bybit",
-      "pct": 4.354958975105216
+      "pct": 5.798415804651228
     }
   ]
 }
