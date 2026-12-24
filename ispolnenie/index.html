@@ -233,29 +233,29 @@ section ul.lim li { color:#d4d7f2; font-size:15px; margin:4px 0; }
 
 <section class="method" id="summary">
   <h1>Пересчёт с проскальзыванием и очередью заявок</h1>
-  <p class="cap">Пересчёт записанных сделок R1 на тестовом счёте с запуска 26.11.2026 23:19 МСК по снимку 24.12.2026 09:55 МСК, 277 закрытых циклов, исходный масштаб счёта. Это не прогон на реальном счёте и не результат реального счёта.</p>
+  <p class="cap">Пересчёт записанных сделок R1 на тестовом счёте с запуска 26.11.2026 23:19 МСК по снимку 24.12.2026 12:52 МСК, 280 закрытых циклов, исходный масштаб счёта. Это не прогон на реальном счёте и не результат реального счёта.</p>
   <p class="txt">Оценка для реального счёта под результатом закрытых циклов на <a href="/">главной</a> учитывает только разницу комиссий; проскальзывание в неё не входит, расчёт описан на странице <a href="/proverka/">«Как посчитана оценка для реального счёта»</a>. Здесь отдельный пересчёт тех же закрытых циклов, в котором дополнительно учтены изменение цены за время исполнения, проскальзывание по стакану, очередь заявок на тейк-профите и, в пессимистичном сценарии, фандинг (периодические биржевые выплаты за удержание бессрочных позиций).</p>
   <div class="scen">
     <div class="box">
       <div class="k">Реалистичный сценарий</div>
-      <div class="v pos">+13 121,58 USDT</div>
+      <div class="v pos">+13 135,07 USDT</div>
       <div class="s">Задержка исполнения 5 с, проскальзывание по спокойному стакану 09.12, очередь 1× объёма заявки, фактический фандинг.</div>
     </div>
     <div class="box pess">
       <div class="k">Пессимистичный сценарий</div>
-      <div class="v pos">+12 314,12 USDT</div>
+      <div class="v pos">+12 325,14 USDT</div>
       <div class="s">Худшая цена за 60 с после заявки, стакан вдвое тоньше, очередь 3× объёма заявки, фандинг по 90-му процентилю.</div>
     </div>
   </div>
   <div class="tablewrap"><table class="cmp">
-    <thead><tr><th>Итог с запуска по снимку 24.12.2026 09:55 МСК</th><th class="num">USDT</th></tr></thead>
+    <thead><tr><th>Итог с запуска по снимку 24.12.2026 12:52 МСК</th><th class="num">USDT</th></tr></thead>
     <tbody>
-      <tr class="base"><td>Закрытые циклы на сайте</td><td class="num pos">+13 742,31</td></tr>
-      <tr class="base"><td>Оценка для реального счёта только по комиссиям</td><td class="num"><span class="live-est">+13 266,12</span></td></tr>
-      <tr class="emph"><td>Реалистичный сценарий</td><td class="num pos">+13 121,58</td></tr>
-      <tr class="emph"><td>Пессимистичный сценарий</td><td class="num pos">+12 314,12</td></tr>
-      <tr class="sep"><td>Реалистичный сценарий с переоценкой позиций, которые из-за очереди остались бы открытыми<span class="sub">Переоценка незакрытых остатков на снимке: −1 630,14</span></td><td class="num pos">+11 491,44</td></tr>
-      <tr><td>Пессимистичный сценарий с той же переоценкой<span class="sub">Переоценка незакрытых остатков на снимке: −2 348,05</span></td><td class="num pos">+9 966,07</td></tr>
+      <tr class="base"><td>Закрытые циклы на сайте</td><td class="num pos">+13 756,43</td></tr>
+      <tr class="base"><td>Оценка для реального счёта только по комиссиям</td><td class="num"><span class="live-est">+13 279,69</span></td></tr>
+      <tr class="emph"><td>Реалистичный сценарий</td><td class="num pos">+13 135,07</td></tr>
+      <tr class="emph"><td>Пессимистичный сценарий</td><td class="num pos">+12 325,14</td></tr>
+      <tr class="sep"><td>Реалистичный сценарий с переоценкой позиций, которые из-за очереди остались бы открытыми<span class="sub">Переоценка незакрытых остатков на снимке: −1 616,45</span></td><td class="num pos">+11 518,62</td></tr>
+      <tr><td>Пессимистичный сценарий с той же переоценкой<span class="sub">Переоценка незакрытых остатков на снимке: −2 328,90</span></td><td class="num pos">+9 996,24</td></tr>
     </tbody>
   </table></div>
   <p class="cap" style="margin-top:12px">Первые четыре итога учитывают только ту часть сделок, которая к снимку успела бы закрыться. Два последних добавляют переоценку по цене снимка остатков, которые из-за очереди на тейк-профите остались бы открытыми.</p>
@@ -263,22 +263,22 @@ section ul.lim li { color:#d4d7f2; font-size:15px; margin:4px 0; }
 
 <section id="diff">
   <h2>Из чего складывается разница с закрытыми циклами</h2>
-  <p class="cap">USDT, относительно результата закрытых циклов +13 742,31. «Итого разница» — разница между результатом закрытых циклов и итогом сценария. Составляющие округлены до копеек, поэтому их сумма отличается от «Итого разница» в пессимистичном сценарии на 0,01.</p>
+  <p class="cap">USDT, относительно результата закрытых циклов +13 756,43. «Итого разница» — разница между результатом закрытых циклов и итогом сценария.</p>
   <div class="tablewrap"><table class="cmp diff">
     <thead><tr><th>Составляющая</th><th class="num">Реалистичный</th><th class="num">Пессимистичный</th></tr></thead>
     <tbody>
-      <tr><td>Комиссии реального счёта: мейкер 0,036%, тейкер 0,10%</td><td class="num">−476,19</td><td class="num">−476,19</td></tr>
-      <tr><td>Изменение цены за время исполнения<span class="sub">Реалистичный: за 5 с задержки. Пессимистичный: худшая цена за 60 с.</span></td><td class="num">−1,23</td><td class="num">−560,84</td></tr>
-      <tr><td>Проскальзывание по стакану</td><td class="num">−100,73</td><td class="num">−122,96</td></tr>
+      <tr><td>Комиссии реального счёта: мейкер 0,036%, тейкер 0,10%</td><td class="num">−476,74</td><td class="num">−476,74</td></tr>
+      <tr><td>Изменение цены за время исполнения<span class="sub">Реалистичный: за 5 с задержки. Пессимистичный: худшая цена за 60 с.</span></td><td class="num">−1,23</td><td class="num">−563,22</td></tr>
+      <tr><td>Проскальзывание по стакану</td><td class="num">−100,81</td><td class="num">−123,06</td></tr>
       <tr><td>Очередь заявок на тейк-профите<span class="sub">Часть тейков к снимку не исполнилась бы полностью.</span></td><td class="num">−39,84</td><td class="num">−56,67</td></tr>
-      <tr><td>Фандинг сверх записанного</td><td class="num">−2,74</td><td class="num">−211,52</td></tr>
-      <tr class="emph sep"><td>Итого разница</td><td class="num">−620,73</td><td class="num">−1 428,19</td></tr>
+      <tr><td>Фандинг сверх записанного</td><td class="num">−2,74</td><td class="num">−211,60</td></tr>
+      <tr class="emph sep"><td>Итого разница</td><td class="num">−621,36</td><td class="num">−1 431,29</td></tr>
     </tbody>
   </table></div>
   <p class="txt">В реалистичном сценарии основная потеря сверх комиссий приходится на проскальзывание по стакану, в пессимистичном — на худшую цену за 60 с. Циклы, которые из-за очереди не закрылись бы полностью:</p>
   <ul class="lim">
-    <li>ONDO, закрыт на тестовом счёте 01.12, +23,56. В реалистичном сценарии тейк исполнился бы на 74,1%, переоценка остатка −239,19; в пессимистичном не исполнился бы, −939,06.</li>
-    <li>ONDO, закрыт на тестовом счёте 01.12, +35,25. В обоих сценариях тейк не исполнился бы: −1 390,95 и −1 408,99.</li>
+    <li>ONDO, закрыт на тестовом счёте 01.12, +23,56. В реалистичном сценарии тейк исполнился бы на 74,1%, переоценка остатка −237,15; в пессимистичном не исполнился бы, −931,40.</li>
+    <li>ONDO, закрыт на тестовом счёте 01.12, +35,25. В обоих сценариях тейк не исполнился бы: −1 379,30 и −1 397,50.</li>
     <li>DOGE, закрыт на тестовом счёте 23.12, +37,02. В реалистичном сценарии тейк исполнился бы на 89,7%, переоценка остатка +2,62; в пессимистичном не исполнился бы, +27,02.</li>
   </ul>
 </section>
@@ -289,7 +289,7 @@ section ul.lim li { color:#d4d7f2; font-size:15px; margin:4px 0; }
   <div class="tablewrap"><table class="fee-table">
     <thead><tr><th>День, 2026</th><th class="num">Закрытых циклов</th><th class="num">Закрытые<br>циклы</th><th class="num">Оценка<br>по комиссиям</th><th class="num">Реалистичный</th><th class="num">Пессимистичный</th></tr></thead>
     <tbody>
-      <tr class="today"><td data-label="День, 2026">24.12*</td><td data-label="Закрытых циклов" class="num">6</td><td data-label="Закрытые циклы" class="num pos">+67,50</td><td data-label="Оценка по комиссиям" class="num"><span class="live-est">+66,47</span></td><td data-label="Реалистичный" class="num pos">+65,87</td><td data-label="Пессимистичный" class="num pos">+62,69</td></tr><tr><td data-label="День, 2026">23.12</td><td data-label="Закрытых циклов" class="num">12</td><td data-label="Закрытые циклы" class="num pos">+326,81</td><td data-label="Оценка по комиссиям" class="num"><span class="live-est">+319,83</span></td><td data-label="Реалистичный" class="num pos">+317,10</td><td data-label="Пессимистичный" class="num pos">+305,42</td></tr><tr><td data-label="День, 2026">22.12</td><td data-label="Закрытых циклов" class="num">45</td><td data-label="Закрытые циклы" class="num pos">+576,86</td><td data-label="Оценка по комиссиям" class="num"><span class="live-est">+568,11</span></td><td data-label="Реалистичный" class="num">+568,15</td><td data-label="Пессимистичный" class="num">+518,74</td></tr><tr><td data-label="День, 2026">21.12</td><td data-label="Закрытых циклов" class="num">3</td><td data-label="Закрытые циклы" class="num pos">+39,16</td><td data-label="Оценка по комиссиям" class="num"><span class="live-est">+38,38</span></td><td data-label="Реалистичный" class="num">+38,29</td><td data-label="Пессимистичный" class="num">+36,64</td></tr><tr><td data-label="День, 2026">20.12</td><td data-label="Закрытых циклов" class="num">17</td><td data-label="Закрытые циклы" class="num pos">+130,66</td><td data-label="Оценка по комиссиям" class="num"><span class="live-est">+126,24</span></td><td data-label="Реалистичный" class="num">+125,82</td><td data-label="Пессимистичный" class="num">+118,70</td></tr><tr><td data-label="День, 2026">19.12</td><td data-label="Закрытых циклов" class="num">13</td><td data-label="Закрытые циклы" class="num pos">+210,00</td><td data-label="Оценка по комиссиям" class="num"><span class="live-est">+201,41</span></td><td data-label="Реалистичный" class="num">+199,71</td><td data-label="Пессимистичный" class="num">+176,99</td></tr><tr><td data-label="День, 2026">18.12</td><td data-label="Закрытых циклов" class="num">10</td><td data-label="Закрытые циклы" class="num pos">+549,91</td><td data-label="Оценка по комиссиям" class="num"><span class="live-est">+529,14</span></td><td data-label="Реалистичный" class="num">+526,39</td><td data-label="Пессимистичный" class="num">+501,40</td></tr>
+      <tr class="today"><td data-label="День, 2026">24.12*</td><td data-label="Закрытых циклов" class="num">9</td><td data-label="Закрытые циклы" class="num pos">+81,62</td><td data-label="Оценка по комиссиям" class="num"><span class="live-est">+80,04</span></td><td data-label="Реалистичный" class="num pos">+79,36</td><td data-label="Пессимистичный" class="num pos">+73,70</td></tr><tr><td data-label="День, 2026">23.12</td><td data-label="Закрытых циклов" class="num">12</td><td data-label="Закрытые циклы" class="num pos">+326,81</td><td data-label="Оценка по комиссиям" class="num"><span class="live-est">+319,83</span></td><td data-label="Реалистичный" class="num pos">+317,10</td><td data-label="Пессимистичный" class="num pos">+305,42</td></tr><tr><td data-label="День, 2026">22.12</td><td data-label="Закрытых циклов" class="num">45</td><td data-label="Закрытые циклы" class="num pos">+576,86</td><td data-label="Оценка по комиссиям" class="num"><span class="live-est">+568,11</span></td><td data-label="Реалистичный" class="num">+568,15</td><td data-label="Пессимистичный" class="num">+518,74</td></tr><tr><td data-label="День, 2026">21.12</td><td data-label="Закрытых циклов" class="num">3</td><td data-label="Закрытые циклы" class="num pos">+39,16</td><td data-label="Оценка по комиссиям" class="num"><span class="live-est">+38,38</span></td><td data-label="Реалистичный" class="num">+38,29</td><td data-label="Пессимистичный" class="num">+36,64</td></tr><tr><td data-label="День, 2026">20.12</td><td data-label="Закрытых циклов" class="num">17</td><td data-label="Закрытые циклы" class="num pos">+130,66</td><td data-label="Оценка по комиссиям" class="num"><span class="live-est">+126,24</span></td><td data-label="Реалистичный" class="num">+125,82</td><td data-label="Пессимистичный" class="num">+118,70</td></tr><tr><td data-label="День, 2026">19.12</td><td data-label="Закрытых циклов" class="num">13</td><td data-label="Закрытые циклы" class="num pos">+210,00</td><td data-label="Оценка по комиссиям" class="num"><span class="live-est">+201,41</span></td><td data-label="Реалистичный" class="num">+199,71</td><td data-label="Пессимистичный" class="num">+176,99</td></tr><tr><td data-label="День, 2026">18.12</td><td data-label="Закрытых циклов" class="num">10</td><td data-label="Закрытые циклы" class="num pos">+549,91</td><td data-label="Оценка по комиссиям" class="num"><span class="live-est">+529,14</span></td><td data-label="Реалистичный" class="num">+526,39</td><td data-label="Пессимистичный" class="num">+501,40</td></tr>
       <tr><td data-label="День, 2026">17.12</td><td data-label="Закрытых циклов" class="num">20</td><td data-label="Закрытые циклы" class="num pos">+429,76</td><td data-label="Оценка по комиссиям" class="num"><span class="live-est">+409,68</span></td><td data-label="Реалистичный" class="num pos">+406,57</td><td data-label="Пессимистичный" class="num pos">+381,32</td></tr>
       <tr><td data-label="День, 2026">16.12</td><td data-label="Закрытых циклов" class="num">5</td><td data-label="Закрытые циклы" class="num pos">+364,58</td><td data-label="Оценка по комиссиям" class="num"><span class="live-est">+351,15</span></td><td data-label="Реалистичный" class="num pos">+351,33</td><td data-label="Пессимистичный" class="num pos">+333,97</td></tr>
       <tr><td data-label="День, 2026">15.12</td><td data-label="Закрытых циклов" class="num">11</td><td data-label="Закрытые циклы" class="num pos">+1 202,39</td><td data-label="Оценка по комиссиям" class="num"><span class="live-est">+1 160,06</span></td><td data-label="Реалистичный" class="num pos">+1 154,19</td><td data-label="Пессимистичный" class="num pos">+1 103,62</td></tr>
@@ -314,10 +314,10 @@ section ul.lim li { color:#d4d7f2; font-size:15px; margin:4px 0; }
       <tr><td data-label="День, 2026">26.11</td><td data-label="Закрытых циклов" class="num">1</td><td data-label="Закрытые циклы" class="num pos">+1,98</td><td data-label="Оценка по комиссиям" class="num"><span class="live-est">+1,87</span></td><td data-label="Реалистичный" class="num pos">+1,87</td><td data-label="Пессимистичный" class="num pos">+1,11</td></tr>
     </tbody>
     <tfoot>
-      <tr><td data-label="День, 2026">Итого</td><td data-label="Закрытых циклов" class="num">277</td><td data-label="Закрытые циклы" class="num pos">+13 742,31</td><td data-label="Оценка по комиссиям" class="num"><span class="live-est">+13 266,12</span></td><td data-label="Реалистичный" class="num pos">+13 121,58</td><td data-label="Пессимистичный" class="num pos">+12 314,12</td></tr>
+      <tr><td data-label="День, 2026">Итого</td><td data-label="Закрытых циклов" class="num">280</td><td data-label="Закрытые циклы" class="num pos">+13 756,43</td><td data-label="Оценка по комиссиям" class="num"><span class="live-est">+13 279,69</span></td><td data-label="Реалистичный" class="num pos">+13 135,07</td><td data-label="Пессимистичный" class="num pos">+12 325,14</td></tr>
     </tfoot>
   </table></div>
-  <p class="cap" style="margin-top:12px">* 24.12 — сутки не завершены, снимок 09:55 МСК. В таблице показаны все сутки с запуска R1. «Закрытые циклы» и «Оценка по комиссиям» — те же значения, что на <a href="/">главной</a> и на странице <a href="/proverka/">«Как посчитана оценка для реального счёта»</a>. «Итого» в столбцах «Реалистичный» и «Пессимистичный» — итог пересчёта; значения по дням округлены до копеек, поэтому их сумма может отличаться от итога: сейчас на 0,01 в реалистичном сценарии и на 0,02 в пессимистичном. Итоги по дням не включают переоценку остатков, которые из-за очереди остались бы открытыми.</p>
+  <p class="cap" style="margin-top:12px">* 24.12 — сутки не завершены, снимок 12:52 МСК. В таблице показаны все сутки с запуска R1. «Закрытые циклы» и «Оценка по комиссиям» — те же значения, что на <a href="/">главной</a> и на странице <a href="/proverka/">«Как посчитана оценка для реального счёта»</a>. «Итого» в столбцах «Реалистичный» и «Пессимистичный» — итог пересчёта; значения по дням округлены до копеек, поэтому их сумма может отличаться от итога: сейчас на 0,01 в обоих сценариях. Итоги по дням не включают переоценку остатков, которые из-за очереди остались бы открытыми.</p>
 </section>
 
 <section id="limits">
@@ -337,7 +337,7 @@ section ul.lim li { color:#d4d7f2; font-size:15px; margin:4px 0; }
 <footer class="foot">
   <div class="wrap">
     <span class="brand brand-foot">BybitAITrader</span>
-    <p>Данные обновлены: 24.12.2026, 06:55 UTC / 09:55 МСК. Источник: суточные отчёты бота и журнал сделок тестового счёта Bybit.</p>
+    <p>Данные обновлены: 24.12.2026, 09:52 UTC / 12:52 МСК. Источник: суточные отчёты бота и журнал сделок тестового счёта Bybit.</p>
   </div>
 </footer>
 </body>
