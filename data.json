@@ -1,15 +1,15 @@
 {
   "launch": 145607.79,
   "account": {
-    "equity": 135157.97,
-    "time_utc": "2026-12-25T21:53:00Z",
-    "label": "25.12 21:53 UTC / 00:53 МСК"
+    "equity": 135515.82,
+    "time_utc": "2026-12-26T00:31:00Z",
+    "label": "26.12 00:31 UTC / 03:31 МСК"
   },
   "closed_cycles": {
-    "n": 296,
-    "realized": 13844.34,
+    "n": 299,
+    "realized": 13907.68,
     "losing": 0,
-    "label": "25.12 21:53 UTC / 00:53 МСК"
+    "label": "26.12 00:31 UTC / 03:31 МСК"
   },
   "days": [
     {
@@ -508,19 +508,36 @@
     {
       "date": "2026-12-25",
       "start": 139030.64,
-      "end": 135157.97,
-      "chg": -3872.67,
-      "realized": 40.86,
-      "closed": 6,
-      "funding": -0.73,
-      "fee_test": 2.31,
-      "fee_real": 3.79,
-      "fee_diff": 1.48,
-      "est": 39.38,
+      "end": 135351.62,
+      "chg": -3679.02,
+      "realized": 104.2,
+      "closed": 9,
+      "funding": -1.39,
+      "fee_test": 5.25,
+      "fee_real": 7.43,
+      "fee_diff": 2.18,
+      "est": 102.02,
+      "partial": false,
+      "snapshot_utc": null,
+      "src": "суточный отчёт бота; закрытые циклы и комиссии — журнал Bybit",
+      "pct": -0.02646193673567208
+    },
+    {
+      "date": "2026-12-26",
+      "start": 135351.62,
+      "end": 135515.82,
+      "chg": 164.2,
+      "realized": 0.0,
+      "closed": 0,
+      "funding": 0.0,
+      "fee_test": 0.0,
+      "fee_real": 0.0,
+      "fee_diff": 0.0,
+      "est": 0.0,
       "partial": true,
-      "snapshot_utc": "2026-12-25T21:53:00Z",
+      "snapshot_utc": "2026-12-26T00:31:00Z",
       "src": "журнал Bybit",
-      "pct": -2.7854795173207862
+      "pct": 0.0012131365697728626
     }
   ]
 }
