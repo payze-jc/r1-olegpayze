@@ -1,15 +1,15 @@
 {
   "launch": 145607.79,
   "account": {
-    "equity": 118892.38,
-    "time_utc": "2027-01-01T00:20:00Z",
-    "label": "01.01 00:20 UTC / 03:20 МСК"
+    "equity": 117117.41,
+    "time_utc": "2027-01-02T00:18:00Z",
+    "label": "02.01 00:18 UTC / 03:18 МСК"
   },
   "closed_cycles": {
-    "n": 335,
-    "realized": 14824.65,
+    "n": 347,
+    "realized": 14919.54,
     "losing": 0,
-    "label": "01.01 00:20 UTC / 03:20 МСК"
+    "label": "02.01 00:18 UTC / 03:18 МСК"
   },
   "days": [
     {
@@ -627,8 +627,25 @@
     {
       "date": "2027-01-01",
       "start": 117442.17,
-      "end": 118892.38,
-      "chg": 1450.21,
+      "end": 117923.43,
+      "chg": 481.26,
+      "realized": 94.89,
+      "closed": 12,
+      "funding": 0.18,
+      "fee_test": 5.38,
+      "fee_real": 7.24,
+      "fee_diff": 1.86,
+      "est": 93.03,
+      "partial": false,
+      "snapshot_utc": null,
+      "src": "журнал Bybit",
+      "pct": 0.004097846625279488
+    },
+    {
+      "date": "2027-01-02",
+      "start": 117923.43,
+      "end": 117117.41,
+      "chg": -806.02,
       "realized": 0.0,
       "closed": 0,
       "funding": 0.0,
@@ -637,9 +654,9 @@
       "fee_diff": 0.0,
       "est": 0.0,
       "partial": true,
-      "snapshot_utc": "2027-01-01T00:20:00Z",
+      "snapshot_utc": "2027-01-02T00:18:00Z",
       "src": "журнал Bybit",
-      "pct": 0.01234829022658556
+      "pct": -0.006835113259510854
     }
   ]
 }
